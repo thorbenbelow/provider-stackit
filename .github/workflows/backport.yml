@@ -20,4 +20,4 @@ jobs:
           fetch-depth: 0
 
       - name: Open Backport PR
-        uses: korthout/backport-action@8560fb503c275d433c56f05a2f64850093baa9f7 # v4.7
+        uses: korthout/backport-action@620641e191543f07b02a89c6526d1621cf30e276 # v4.8
