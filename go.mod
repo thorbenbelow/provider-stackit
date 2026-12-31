@@ -1,6 +1,6 @@
 module github.com/thorbenbelow/provider-stackit
 
-go 1.27.3
+go 1.27.5
 
 tool golang.org/x/tools/cmd/goimports
 
