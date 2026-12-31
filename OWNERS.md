@@ -7,6 +7,6 @@ organization](https://github.com/crossplane-contrib/) will list their repository
 
 ## Maintainers
 
-* Full Name <email@example.com> ([githubusername](https://github.com/githubusername))
+* Thorben Below <56894536+thorbenbelow@users.noreply.github.com> ([thorbenbelow](https://github.com/thorbenbelow))
 
 See [CODEOWNERS](./CODEOWNERS) for automatic PR assignment.
