@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ServerVolumeAttachInitParameters struct {
@@ -24,11 +23,11 @@ type ServerVolumeAttachInitParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) The resource region. If not defined, the provider region is used.
 	// The resource region. If not defined, the provider region is used.
@@ -42,11 +41,11 @@ type ServerVolumeAttachInitParameters struct {
 
 	// Reference to a Server in iaas to populate serverId.
 	// +kubebuilder:validation:Optional
-	ServerIDRef *v1.NamespacedReference `json:"serverIdRef,omitempty" tf:"-"`
+	ServerIDRef *v2.NamespacedReference `json:"serverIdRef,omitempty" tf:"-"`
 
 	// Selector for a Server in iaas to populate serverId.
 	// +kubebuilder:validation:Optional
-	ServerIDSelector *v1.NamespacedSelector `json:"serverIdSelector,omitempty" tf:"-"`
+	ServerIDSelector *v2.NamespacedSelector `json:"serverIdSelector,omitempty" tf:"-"`
 
 	// (String) The volume ID.
 	// The volume ID.
@@ -56,11 +55,11 @@ type ServerVolumeAttachInitParameters struct {
 
 	// Reference to a Volume in iaas to populate volumeId.
 	// +kubebuilder:validation:Optional
-	VolumeIDRef *v1.NamespacedReference `json:"volumeIdRef,omitempty" tf:"-"`
+	VolumeIDRef *v2.NamespacedReference `json:"volumeIdRef,omitempty" tf:"-"`
 
 	// Selector for a Volume in iaas to populate volumeId.
 	// +kubebuilder:validation:Optional
-	VolumeIDSelector *v1.NamespacedSelector `json:"volumeIdSelector,omitempty" tf:"-"`
+	VolumeIDSelector *v2.NamespacedSelector `json:"volumeIdSelector,omitempty" tf:"-"`
 }
 
 type ServerVolumeAttachObservation struct {
@@ -96,11 +95,11 @@ type ServerVolumeAttachParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) The resource region. If not defined, the provider region is used.
 	// The resource region. If not defined, the provider region is used.
@@ -116,11 +115,11 @@ type ServerVolumeAttachParameters struct {
 
 	// Reference to a Server in iaas to populate serverId.
 	// +kubebuilder:validation:Optional
-	ServerIDRef *v1.NamespacedReference `json:"serverIdRef,omitempty" tf:"-"`
+	ServerIDRef *v2.NamespacedReference `json:"serverIdRef,omitempty" tf:"-"`
 
 	// Selector for a Server in iaas to populate serverId.
 	// +kubebuilder:validation:Optional
-	ServerIDSelector *v1.NamespacedSelector `json:"serverIdSelector,omitempty" tf:"-"`
+	ServerIDSelector *v2.NamespacedSelector `json:"serverIdSelector,omitempty" tf:"-"`
 
 	// (String) The volume ID.
 	// The volume ID.
@@ -131,11 +130,11 @@ type ServerVolumeAttachParameters struct {
 
 	// Reference to a Volume in iaas to populate volumeId.
 	// +kubebuilder:validation:Optional
-	VolumeIDRef *v1.NamespacedReference `json:"volumeIdRef,omitempty" tf:"-"`
+	VolumeIDRef *v2.NamespacedReference `json:"volumeIdRef,omitempty" tf:"-"`
 
 	// Selector for a Volume in iaas to populate volumeId.
 	// +kubebuilder:validation:Optional
-	VolumeIDSelector *v1.NamespacedSelector `json:"volumeIdSelector,omitempty" tf:"-"`
+	VolumeIDSelector *v2.NamespacedSelector `json:"volumeIdSelector,omitempty" tf:"-"`
 }
 
 // ServerVolumeAttachSpec defines the desired state of ServerVolumeAttach
@@ -157,8 +156,8 @@ type ServerVolumeAttachSpec struct {
 
 // ServerVolumeAttachStatus defines the observed state of ServerVolumeAttach.
 type ServerVolumeAttachStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ServerVolumeAttachObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ServerVolumeAttachObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

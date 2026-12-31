@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type PublicIPAssociateInitParameters struct {
@@ -23,11 +23,11 @@ type PublicIPAssociateInitParameters struct {
 
 	// Reference to a NetworkInterface in iaas to populate networkInterfaceId.
 	// +kubebuilder:validation:Optional
-	NetworkInterfaceIDRef *v1.Reference `json:"networkInterfaceIdRef,omitempty" tf:"-"`
+	NetworkInterfaceIDRef *v2.Reference `json:"networkInterfaceIdRef,omitempty" tf:"-"`
 
 	// Selector for a NetworkInterface in iaas to populate networkInterfaceId.
 	// +kubebuilder:validation:Optional
-	NetworkInterfaceIDSelector *v1.Selector `json:"networkInterfaceIdSelector,omitempty" tf:"-"`
+	NetworkInterfaceIDSelector *v2.Selector `json:"networkInterfaceIdSelector,omitempty" tf:"-"`
 
 	// (String) STACKIT project ID to which the public IP is associated.
 	// STACKIT project ID to which the public IP is associated.
@@ -37,11 +37,11 @@ type PublicIPAssociateInitParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) The public IP ID.
 	// The public IP ID.
@@ -51,11 +51,11 @@ type PublicIPAssociateInitParameters struct {
 
 	// Reference to a PublicIP in iaas to populate publicIpId.
 	// +kubebuilder:validation:Optional
-	PublicIPIDRef *v1.Reference `json:"publicIpIdRef,omitempty" tf:"-"`
+	PublicIPIDRef *v2.Reference `json:"publicIpIdRef,omitempty" tf:"-"`
 
 	// Selector for a PublicIP in iaas to populate publicIpId.
 	// +kubebuilder:validation:Optional
-	PublicIPIDSelector *v1.Selector `json:"publicIpIdSelector,omitempty" tf:"-"`
+	PublicIPIDSelector *v2.Selector `json:"publicIpIdSelector,omitempty" tf:"-"`
 
 	// (String) The resource region. If not defined, the provider region is used.
 	// The resource region. If not defined, the provider region is used.
@@ -99,11 +99,11 @@ type PublicIPAssociateParameters struct {
 
 	// Reference to a NetworkInterface in iaas to populate networkInterfaceId.
 	// +kubebuilder:validation:Optional
-	NetworkInterfaceIDRef *v1.Reference `json:"networkInterfaceIdRef,omitempty" tf:"-"`
+	NetworkInterfaceIDRef *v2.Reference `json:"networkInterfaceIdRef,omitempty" tf:"-"`
 
 	// Selector for a NetworkInterface in iaas to populate networkInterfaceId.
 	// +kubebuilder:validation:Optional
-	NetworkInterfaceIDSelector *v1.Selector `json:"networkInterfaceIdSelector,omitempty" tf:"-"`
+	NetworkInterfaceIDSelector *v2.Selector `json:"networkInterfaceIdSelector,omitempty" tf:"-"`
 
 	// (String) STACKIT project ID to which the public IP is associated.
 	// STACKIT project ID to which the public IP is associated.
@@ -114,11 +114,11 @@ type PublicIPAssociateParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) The public IP ID.
 	// The public IP ID.
@@ -129,11 +129,11 @@ type PublicIPAssociateParameters struct {
 
 	// Reference to a PublicIP in iaas to populate publicIpId.
 	// +kubebuilder:validation:Optional
-	PublicIPIDRef *v1.Reference `json:"publicIpIdRef,omitempty" tf:"-"`
+	PublicIPIDRef *v2.Reference `json:"publicIpIdRef,omitempty" tf:"-"`
 
 	// Selector for a PublicIP in iaas to populate publicIpId.
 	// +kubebuilder:validation:Optional
-	PublicIPIDSelector *v1.Selector `json:"publicIpIdSelector,omitempty" tf:"-"`
+	PublicIPIDSelector *v2.Selector `json:"publicIpIdSelector,omitempty" tf:"-"`
 
 	// (String) The resource region. If not defined, the provider region is used.
 	// The resource region. If not defined, the provider region is used.
@@ -143,8 +143,8 @@ type PublicIPAssociateParameters struct {
 
 // PublicIPAssociateSpec defines the desired state of PublicIPAssociate
 type PublicIPAssociateSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     PublicIPAssociateParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   PublicIPAssociateParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -160,8 +160,8 @@ type PublicIPAssociateSpec struct {
 
 // PublicIPAssociateStatus defines the observed state of PublicIPAssociate.
 type PublicIPAssociateStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        PublicIPAssociateObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               PublicIPAssociateObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

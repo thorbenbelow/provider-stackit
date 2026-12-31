@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type WAFConfigurationInitParameters struct {
@@ -24,11 +23,11 @@ type WAFConfigurationInitParameters struct {
 
 	// Reference to a WAFCustomRuleGroup in alb to populate customRuleGroupName.
 	// +kubebuilder:validation:Optional
-	CustomRuleGroupNameRef *v1.NamespacedReference `json:"customRuleGroupNameRef,omitempty" tf:"-"`
+	CustomRuleGroupNameRef *v2.NamespacedReference `json:"customRuleGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a WAFCustomRuleGroup in alb to populate customRuleGroupName.
 	// +kubebuilder:validation:Optional
-	CustomRuleGroupNameSelector *v1.NamespacedSelector `json:"customRuleGroupNameSelector,omitempty" tf:"-"`
+	CustomRuleGroupNameSelector *v2.NamespacedSelector `json:"customRuleGroupNameSelector,omitempty" tf:"-"`
 
 	// defined metadata as key-value pairs. Should not exceed 64 entries.
 	// User-defined metadata as key-value pairs. Should not exceed 64 entries.
@@ -43,11 +42,11 @@ type WAFConfigurationInitParameters struct {
 
 	// Reference to a WAFManagedRuleSet in alb to populate managedRuleSetName.
 	// +kubebuilder:validation:Optional
-	ManagedRuleSetNameRef *v1.NamespacedReference `json:"managedRuleSetNameRef,omitempty" tf:"-"`
+	ManagedRuleSetNameRef *v2.NamespacedReference `json:"managedRuleSetNameRef,omitempty" tf:"-"`
 
 	// Selector for a WAFManagedRuleSet in alb to populate managedRuleSetName.
 	// +kubebuilder:validation:Optional
-	ManagedRuleSetNameSelector *v1.NamespacedSelector `json:"managedRuleSetNameSelector,omitempty" tf:"-"`
+	ManagedRuleSetNameSelector *v2.NamespacedSelector `json:"managedRuleSetNameSelector,omitempty" tf:"-"`
 
 	// (String) The name of the WAF Configuration.
 	// The name of the WAF Configuration.
@@ -61,11 +60,11 @@ type WAFConfigurationInitParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) The resource region (e.g. eu01). If not defined, the provider region is used.
 	// The resource region (e.g. eu01). If not defined, the provider region is used.
@@ -114,11 +113,11 @@ type WAFConfigurationParameters struct {
 
 	// Reference to a WAFCustomRuleGroup in alb to populate customRuleGroupName.
 	// +kubebuilder:validation:Optional
-	CustomRuleGroupNameRef *v1.NamespacedReference `json:"customRuleGroupNameRef,omitempty" tf:"-"`
+	CustomRuleGroupNameRef *v2.NamespacedReference `json:"customRuleGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a WAFCustomRuleGroup in alb to populate customRuleGroupName.
 	// +kubebuilder:validation:Optional
-	CustomRuleGroupNameSelector *v1.NamespacedSelector `json:"customRuleGroupNameSelector,omitempty" tf:"-"`
+	CustomRuleGroupNameSelector *v2.NamespacedSelector `json:"customRuleGroupNameSelector,omitempty" tf:"-"`
 
 	// defined metadata as key-value pairs. Should not exceed 64 entries.
 	// User-defined metadata as key-value pairs. Should not exceed 64 entries.
@@ -135,11 +134,11 @@ type WAFConfigurationParameters struct {
 
 	// Reference to a WAFManagedRuleSet in alb to populate managedRuleSetName.
 	// +kubebuilder:validation:Optional
-	ManagedRuleSetNameRef *v1.NamespacedReference `json:"managedRuleSetNameRef,omitempty" tf:"-"`
+	ManagedRuleSetNameRef *v2.NamespacedReference `json:"managedRuleSetNameRef,omitempty" tf:"-"`
 
 	// Selector for a WAFManagedRuleSet in alb to populate managedRuleSetName.
 	// +kubebuilder:validation:Optional
-	ManagedRuleSetNameSelector *v1.NamespacedSelector `json:"managedRuleSetNameSelector,omitempty" tf:"-"`
+	ManagedRuleSetNameSelector *v2.NamespacedSelector `json:"managedRuleSetNameSelector,omitempty" tf:"-"`
 
 	// (String) The name of the WAF Configuration.
 	// The name of the WAF Configuration.
@@ -155,11 +154,11 @@ type WAFConfigurationParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) The resource region (e.g. eu01). If not defined, the provider region is used.
 	// The resource region (e.g. eu01). If not defined, the provider region is used.
@@ -186,8 +185,8 @@ type WAFConfigurationSpec struct {
 
 // WAFConfigurationStatus defines the observed state of WAFConfiguration.
 type WAFConfigurationStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        WAFConfigurationObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               WAFConfigurationObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

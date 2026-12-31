@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type DestinationInitParameters struct {
@@ -67,11 +66,11 @@ type NetworkAreaRouteInitParameters struct {
 
 	// Reference to a NetworkArea in iaas to populate networkAreaId.
 	// +kubebuilder:validation:Optional
-	NetworkAreaIDRef *v1.NamespacedReference `json:"networkAreaIdRef,omitempty" tf:"-"`
+	NetworkAreaIDRef *v2.NamespacedReference `json:"networkAreaIdRef,omitempty" tf:"-"`
 
 	// Selector for a NetworkArea in iaas to populate networkAreaId.
 	// +kubebuilder:validation:Optional
-	NetworkAreaIDSelector *v1.NamespacedSelector `json:"networkAreaIdSelector,omitempty" tf:"-"`
+	NetworkAreaIDSelector *v2.NamespacedSelector `json:"networkAreaIdSelector,omitempty" tf:"-"`
 
 	// (Attributes) Next hop destination. (see below for nested schema)
 	NextHop *NextHopInitParameters `json:"nextHop,omitempty" tf:"next_hop,omitempty"`
@@ -139,11 +138,11 @@ type NetworkAreaRouteParameters struct {
 
 	// Reference to a NetworkArea in iaas to populate networkAreaId.
 	// +kubebuilder:validation:Optional
-	NetworkAreaIDRef *v1.NamespacedReference `json:"networkAreaIdRef,omitempty" tf:"-"`
+	NetworkAreaIDRef *v2.NamespacedReference `json:"networkAreaIdRef,omitempty" tf:"-"`
 
 	// Selector for a NetworkArea in iaas to populate networkAreaId.
 	// +kubebuilder:validation:Optional
-	NetworkAreaIDSelector *v1.NamespacedSelector `json:"networkAreaIdSelector,omitempty" tf:"-"`
+	NetworkAreaIDSelector *v2.NamespacedSelector `json:"networkAreaIdSelector,omitempty" tf:"-"`
 
 	// (Attributes) Next hop destination. (see below for nested schema)
 	// +kubebuilder:validation:Optional
@@ -214,8 +213,8 @@ type NetworkAreaRouteSpec struct {
 
 // NetworkAreaRouteStatus defines the observed state of NetworkAreaRoute.
 type NetworkAreaRouteStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        NetworkAreaRouteObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               NetworkAreaRouteObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

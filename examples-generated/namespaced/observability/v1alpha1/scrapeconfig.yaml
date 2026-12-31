@@ -1,4 +1,4 @@
-apiVersion: observability.stackit.m.kubee.dev/v1alpha1
+apiVersion: observability.stackit.m.crossplane.io/v1alpha1
 kind: Scrapeconfig
 metadata:
   annotations:

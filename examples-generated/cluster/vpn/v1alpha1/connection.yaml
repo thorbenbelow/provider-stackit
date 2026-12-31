@@ -1,4 +1,4 @@
-apiVersion: vpn.stackit.kubee.dev/v1alpha1
+apiVersion: vpn.stackit.crossplane.io/v1alpha1
 kind: Connection
 metadata:
   annotations:
@@ -34,6 +34,7 @@ spec:
         key: example-key
         name: example-secret
         namespace: upbound-system
+      preSharedKeyWoVersion: 1
       remoteAddress: 198.51.100.10
     tunnel2:
       phase1:
@@ -54,4 +55,5 @@ spec:
         key: example-key
         name: example-secret
         namespace: upbound-system
+      preSharedKeyWoVersion: 1
       remoteAddress: 203.0.113.10

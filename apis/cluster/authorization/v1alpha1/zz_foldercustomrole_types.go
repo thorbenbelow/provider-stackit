@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type FolderCustomRoleInitParameters struct {
@@ -35,11 +35,11 @@ type FolderCustomRoleInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate resourceId.
 	// +kubebuilder:validation:Optional
-	ResourceIDRef *v1.Reference `json:"resourceIdRef,omitempty" tf:"-"`
+	ResourceIDRef *v2.Reference `json:"resourceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate resourceId.
 	// +kubebuilder:validation:Optional
-	ResourceIDSelector *v1.Selector `json:"resourceIdSelector,omitempty" tf:"-"`
+	ResourceIDSelector *v2.Selector `json:"resourceIdSelector,omitempty" tf:"-"`
 }
 
 type FolderCustomRoleObservation struct {
@@ -94,17 +94,17 @@ type FolderCustomRoleParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate resourceId.
 	// +kubebuilder:validation:Optional
-	ResourceIDRef *v1.Reference `json:"resourceIdRef,omitempty" tf:"-"`
+	ResourceIDRef *v2.Reference `json:"resourceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate resourceId.
 	// +kubebuilder:validation:Optional
-	ResourceIDSelector *v1.Selector `json:"resourceIdSelector,omitempty" tf:"-"`
+	ResourceIDSelector *v2.Selector `json:"resourceIdSelector,omitempty" tf:"-"`
 }
 
 // FolderCustomRoleSpec defines the desired state of FolderCustomRole
 type FolderCustomRoleSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     FolderCustomRoleParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   FolderCustomRoleParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -120,8 +120,8 @@ type FolderCustomRoleSpec struct {
 
 // FolderCustomRoleStatus defines the observed state of FolderCustomRole.
 type FolderCustomRoleStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        FolderCustomRoleObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               FolderCustomRoleObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

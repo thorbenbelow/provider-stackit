@@ -1,4 +1,4 @@
-apiVersion: telemetryrouter.stackit.m.kubee.dev/v1alpha1
+apiVersion: telemetryrouter.stackit.m.crossplane.io/v1alpha1
 kind: Destination
 metadata:
   annotations:

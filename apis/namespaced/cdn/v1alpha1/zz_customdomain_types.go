@@ -10,19 +10,18 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type CertificateInitParameters struct {
 
 	// (Attributes) The TLS certificate for the custom domain. If omitted, a managed certificate will be used. If the block is specified, a custom certificate is used. (see below for nested schema)
 	// The PEM-encoded TLS certificate. Required for custom certificates.
-	CertificateSecretRef *v1.LocalSecretKeySelector `json:"certificateSecretRef,omitempty" tf:"-"`
+	CertificateSecretRef *v2.LocalSecretKeySelector `json:"certificateSecretRef,omitempty" tf:"-"`
 
 	// encoded private key for the certificate. Required for custom certificates. The certificate will be updated if this field is changed.
 	// The PEM-encoded private key for the certificate. Required for custom certificates. The certificate will be updated if this field is changed.
-	PrivateKeySecretRef *v1.LocalSecretKeySelector `json:"privateKeySecretRef,omitempty" tf:"-"`
+	PrivateKeySecretRef *v2.LocalSecretKeySelector `json:"privateKeySecretRef,omitempty" tf:"-"`
 
 	// downtime migrations.
 	// When true, skips the verification check that the custom domain points to the distribution domain via CNAME. Useful for zero-downtime migrations.
@@ -45,12 +44,12 @@ type CertificateParameters struct {
 	// (Attributes) The TLS certificate for the custom domain. If omitted, a managed certificate will be used. If the block is specified, a custom certificate is used. (see below for nested schema)
 	// The PEM-encoded TLS certificate. Required for custom certificates.
 	// +kubebuilder:validation:Optional
-	CertificateSecretRef *v1.LocalSecretKeySelector `json:"certificateSecretRef,omitempty" tf:"-"`
+	CertificateSecretRef *v2.LocalSecretKeySelector `json:"certificateSecretRef,omitempty" tf:"-"`
 
 	// encoded private key for the certificate. Required for custom certificates. The certificate will be updated if this field is changed.
 	// The PEM-encoded private key for the certificate. Required for custom certificates. The certificate will be updated if this field is changed.
 	// +kubebuilder:validation:Optional
-	PrivateKeySecretRef *v1.LocalSecretKeySelector `json:"privateKeySecretRef,omitempty" tf:"-"`
+	PrivateKeySecretRef *v2.LocalSecretKeySelector `json:"privateKeySecretRef,omitempty" tf:"-"`
 
 	// downtime migrations.
 	// When true, skips the verification check that the custom domain points to the distribution domain via CNAME. Useful for zero-downtime migrations.
@@ -71,11 +70,11 @@ type CustomDomainInitParameters struct {
 
 	// Reference to a Distribution in cdn to populate distributionId.
 	// +kubebuilder:validation:Optional
-	DistributionIDRef *v1.NamespacedReference `json:"distributionIdRef,omitempty" tf:"-"`
+	DistributionIDRef *v2.NamespacedReference `json:"distributionIdRef,omitempty" tf:"-"`
 
 	// Selector for a Distribution in cdn to populate distributionId.
 	// +kubebuilder:validation:Optional
-	DistributionIDSelector *v1.NamespacedSelector `json:"distributionIdSelector,omitempty" tf:"-"`
+	DistributionIDSelector *v2.NamespacedSelector `json:"distributionIdSelector,omitempty" tf:"-"`
 
 	// (String)
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -88,11 +87,11 @@ type CustomDomainInitParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
 }
 
 type CustomDomainObservation struct {
@@ -138,11 +137,11 @@ type CustomDomainParameters struct {
 
 	// Reference to a Distribution in cdn to populate distributionId.
 	// +kubebuilder:validation:Optional
-	DistributionIDRef *v1.NamespacedReference `json:"distributionIdRef,omitempty" tf:"-"`
+	DistributionIDRef *v2.NamespacedReference `json:"distributionIdRef,omitempty" tf:"-"`
 
 	// Selector for a Distribution in cdn to populate distributionId.
 	// +kubebuilder:validation:Optional
-	DistributionIDSelector *v1.NamespacedSelector `json:"distributionIdSelector,omitempty" tf:"-"`
+	DistributionIDSelector *v2.NamespacedSelector `json:"distributionIdSelector,omitempty" tf:"-"`
 
 	// (String)
 	// +kubebuilder:validation:Optional
@@ -157,11 +156,11 @@ type CustomDomainParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
 }
 
 // CustomDomainSpec defines the desired state of CustomDomain
@@ -183,8 +182,8 @@ type CustomDomainSpec struct {
 
 // CustomDomainStatus defines the observed state of CustomDomain.
 type CustomDomainStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        CustomDomainObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               CustomDomainObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

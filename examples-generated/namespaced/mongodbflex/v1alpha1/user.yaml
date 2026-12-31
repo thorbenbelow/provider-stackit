@@ -1,4 +1,4 @@
-apiVersion: mongodbflex.stackit.m.kubee.dev/v1alpha1
+apiVersion: mongodbflex.stackit.m.crossplane.io/v1alpha1
 kind: User
 metadata:
   annotations:

@@ -1,40 +1,67 @@
-apiVersion: iaas.stackit.m.kubee.dev/v1alpha1
+apiVersion: iaas.stackit.m.crossplane.io/v1alpha1
 kind: Server
 metadata:
   annotations:
     meta.upbound.io/example-id: iaas/v1alpha1/server
   labels:
-    testing.upbound.io/example-name: user-data-from-file
-  name: user-data-from-file
+    testing.upbound.io/example-name: example
+  name: example
   namespace: crossplane-system
 spec:
   forProvider:
+    availabilityZone: eu01-1
     bootVolume:
       size: 64
       sourceId: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
       sourceType: image
-    keypairNameSelector:
-      matchLabels:
-        testing.upbound.io/example-name: keypair
+    configDrive: true
     machineType: g2i.1
     name: example-server
+    networkInterfaces:
+    - ${stackit_network_interface.example.network_interface_id}
     projectIdSelector:
       matchLabels:
         testing.upbound.io/example-name: example
-    userData: ${file("${path.module}/cloud-init.yaml")}
 
 ---
 
-apiVersion: iaas.stackit.m.kubee.dev/v1alpha1
-kind: KeyPair
+apiVersion: iaas.stackit.m.crossplane.io/v1alpha1
+kind: Network
 metadata:
   annotations:
     meta.upbound.io/example-id: iaas/v1alpha1/server
   labels:
-    testing.upbound.io/example-name: keypair
-  name: keypair
+    testing.upbound.io/example-name: example
+  name: example
   namespace: crossplane-system
 spec:
   forProvider:
-    name: example-key-pair
-    publicKey: ${chomp(file("path/to/id_rsa.pub"))}
+    ipv4Nameservers:
+    - 192.0.2.0
+    - 198.51.100.0
+    - 203.0.113.0
+    ipv4PrefixLength: 24
+    name: example-network
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: iaas.stackit.m.crossplane.io/v1alpha1
+kind: NetworkInterface
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iaas/v1alpha1/server
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    networkIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example

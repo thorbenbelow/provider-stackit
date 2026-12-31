@@ -1,4 +1,4 @@
-apiVersion: ske.stackit.kubee.dev/v1alpha1
+apiVersion: ske.stackit.crossplane.io/v1alpha1
 kind: Cluster
 metadata:
   annotations:
@@ -11,6 +11,8 @@ spec:
     audit:
       enabled: true
     kubernetesVersionMin: x.x
+    labels:
+      env: production
     name: example
     network:
       controlPlane:
@@ -18,6 +20,7 @@ spec:
     nodePools:
     - availabilityZones:
       - eu01-3
+      kata: false
       machineType: x.x
       maximum: "3"
       minimum: "2"

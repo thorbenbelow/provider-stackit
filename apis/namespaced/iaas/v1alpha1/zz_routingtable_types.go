@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type RoutingTableInitParameters struct {
@@ -41,11 +40,11 @@ type RoutingTableInitParameters struct {
 
 	// Reference to a NetworkArea in iaas to populate networkAreaId.
 	// +kubebuilder:validation:Optional
-	NetworkAreaIDRef *v1.NamespacedReference `json:"networkAreaIdRef,omitempty" tf:"-"`
+	NetworkAreaIDRef *v2.NamespacedReference `json:"networkAreaIdRef,omitempty" tf:"-"`
 
 	// Selector for a NetworkArea in iaas to populate networkAreaId.
 	// +kubebuilder:validation:Optional
-	NetworkAreaIDSelector *v1.NamespacedSelector `json:"networkAreaIdSelector,omitempty" tf:"-"`
+	NetworkAreaIDSelector *v2.NamespacedSelector `json:"networkAreaIdSelector,omitempty" tf:"-"`
 
 	// (String) STACKIT organization ID to which the routing table is associated.
 	// STACKIT organization ID to which the routing table is associated.
@@ -143,11 +142,11 @@ type RoutingTableParameters struct {
 
 	// Reference to a NetworkArea in iaas to populate networkAreaId.
 	// +kubebuilder:validation:Optional
-	NetworkAreaIDRef *v1.NamespacedReference `json:"networkAreaIdRef,omitempty" tf:"-"`
+	NetworkAreaIDRef *v2.NamespacedReference `json:"networkAreaIdRef,omitempty" tf:"-"`
 
 	// Selector for a NetworkArea in iaas to populate networkAreaId.
 	// +kubebuilder:validation:Optional
-	NetworkAreaIDSelector *v1.NamespacedSelector `json:"networkAreaIdSelector,omitempty" tf:"-"`
+	NetworkAreaIDSelector *v2.NamespacedSelector `json:"networkAreaIdSelector,omitempty" tf:"-"`
 
 	// (String) STACKIT organization ID to which the routing table is associated.
 	// STACKIT organization ID to which the routing table is associated.
@@ -184,8 +183,8 @@ type RoutingTableSpec struct {
 
 // RoutingTableStatus defines the observed state of RoutingTable.
 type RoutingTableStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        RoutingTableObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               RoutingTableObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

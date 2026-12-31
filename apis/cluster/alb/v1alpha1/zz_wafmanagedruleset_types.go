@@ -10,8 +10,49 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
+
+type ConfiguredGroupsInitParameters struct {
+
+	// (Attributes Map) Rules of the rule group, keyed by rule ID (e.g. 911100). (see below for nested schema)
+	Rules map[string]ConfiguredGroupsRulesInitParameters `json:"rules,omitempty" tf:"rules,omitempty"`
+}
+
+type ConfiguredGroupsObservation struct {
+
+	// (Attributes Map) Rules of the rule group, keyed by rule ID (e.g. 911100). (see below for nested schema)
+	Rules map[string]ConfiguredGroupsRulesObservation `json:"rules,omitempty" tf:"rules,omitempty"`
+}
+
+type ConfiguredGroupsParameters struct {
+
+	// (Attributes Map) Rules of the rule group, keyed by rule ID (e.g. 911100). (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Rules map[string]ConfiguredGroupsRulesParameters `json:"rules" tf:"rules,omitempty"`
+}
+
+type ConfiguredGroupsRulesInitParameters struct {
+
+	// (String) The mode of the rule. Possible values are: MODE_ENABLED, MODE_DISABLED, MODE_LOG_ONLY.
+	// The mode of the rule. Possible values are: `MODE_ENABLED`, `MODE_DISABLED`, `MODE_LOG_ONLY`.
+	Mode *string `json:"mode,omitempty" tf:"mode,omitempty"`
+}
+
+type ConfiguredGroupsRulesObservation struct {
+
+	// (String) The mode of the rule. Possible values are: MODE_ENABLED, MODE_DISABLED, MODE_LOG_ONLY.
+	// The mode of the rule. Possible values are: `MODE_ENABLED`, `MODE_DISABLED`, `MODE_LOG_ONLY`.
+	Mode *string `json:"mode,omitempty" tf:"mode,omitempty"`
+}
+
+type ConfiguredGroupsRulesParameters struct {
+
+	// (String) The mode of the rule. Possible values are: MODE_ENABLED, MODE_DISABLED, MODE_LOG_ONLY.
+	// The mode of the rule. Possible values are: `MODE_ENABLED`, `MODE_DISABLED`, `MODE_LOG_ONLY`.
+	// +kubebuilder:validation:Optional
+	Mode *string `json:"mode" tf:"mode,omitempty"`
+}
 
 type GroupsInitParameters struct {
 }
@@ -26,7 +67,7 @@ type GroupsObservation struct {
 	// The name for the rule group.
 	GroupName *string `json:"groupName,omitempty" tf:"group_name,omitempty"`
 
-	// (Attributes Map) Rules of the rule group. (see below for nested schema)
+	// (Attributes Map) Rules of the rule group, keyed by rule ID (e.g. 911100). (see below for nested schema)
 	Rules map[string]GroupsRulesObservation `json:"rules,omitempty" tf:"rules,omitempty"`
 }
 
@@ -42,7 +83,7 @@ type GroupsRulesObservation struct {
 	// A description of what this rule does.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (String) The current mode of the rule.
+	// (String) The mode of the rule. Possible values are: MODE_ENABLED, MODE_DISABLED, MODE_LOG_ONLY.
 	// The current mode of the rule.
 	Mode *string `json:"mode,omitempty" tf:"mode,omitempty"`
 
@@ -56,6 +97,9 @@ type GroupsRulesParameters struct {
 
 type WAFManagedRuleSetInitParameters struct {
 
+	// (Attributes Map) Rule modes to set, keyed by group ID (e.g. 911) and rule ID (e.g. 911100). Only the listed rules are managed; every other rule keeps the mode the API gives it. The resulting state of all rules is available in groups. (see below for nested schema)
+	ConfiguredGroups map[string]ConfiguredGroupsInitParameters `json:"configuredGroups,omitempty" tf:"configured_groups,omitempty"`
+
 	// (String) Managed Rule Set configuration name.
 	// Managed Rule Set configuration name.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -68,11 +112,11 @@ type WAFManagedRuleSetInitParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) STACKIT region name the resource is located in. If not defined, the provider region is used.
 	// STACKIT region name the resource is located in. If not defined, the provider region is used.
@@ -84,6 +128,9 @@ type WAFManagedRuleSetInitParameters struct {
 }
 
 type WAFManagedRuleSetObservation struct {
+
+	// (Attributes Map) Rule modes to set, keyed by group ID (e.g. 911) and rule ID (e.g. 911100). Only the listed rules are managed; every other rule keeps the mode the API gives it. The resulting state of all rules is available in groups. (see below for nested schema)
+	ConfiguredGroups map[string]ConfiguredGroupsObservation `json:"configuredGroups,omitempty" tf:"configured_groups,omitempty"`
 
 	// (Attributes Map) Inventory of all available Managed Rule Set groups and their current configuration. (see below for nested schema)
 	Groups map[string]GroupsObservation `json:"groups,omitempty" tf:"groups,omitempty"`
@@ -114,6 +161,10 @@ type WAFManagedRuleSetObservation struct {
 
 type WAFManagedRuleSetParameters struct {
 
+	// (Attributes Map) Rule modes to set, keyed by group ID (e.g. 911) and rule ID (e.g. 911100). Only the listed rules are managed; every other rule keeps the mode the API gives it. The resulting state of all rules is available in groups. (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	ConfiguredGroups map[string]ConfiguredGroupsParameters `json:"configuredGroups,omitempty" tf:"configured_groups,omitempty"`
+
 	// (String) Managed Rule Set configuration name.
 	// Managed Rule Set configuration name.
 	// +kubebuilder:validation:Optional
@@ -128,11 +179,11 @@ type WAFManagedRuleSetParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) STACKIT region name the resource is located in. If not defined, the provider region is used.
 	// STACKIT region name the resource is located in. If not defined, the provider region is used.
@@ -147,8 +198,8 @@ type WAFManagedRuleSetParameters struct {
 
 // WAFManagedRuleSetSpec defines the desired state of WAFManagedRuleSet
 type WAFManagedRuleSetSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     WAFManagedRuleSetParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   WAFManagedRuleSetParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -164,8 +215,8 @@ type WAFManagedRuleSetSpec struct {
 
 // WAFManagedRuleSetStatus defines the observed state of WAFManagedRuleSet.
 type WAFManagedRuleSetStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        WAFManagedRuleSetObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               WAFManagedRuleSetObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

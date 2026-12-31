@@ -10,10 +10,17 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ActiveHealthCheckInitParameters struct {
+
+	// (Number) Overrides the default port used for health check probes.
+	// Overrides the default port used for health check probes.
+	AltPort *float64 `json:"altPort,omitempty" tf:"alt_port,omitempty"`
+
+	// (Attributes) Options for the HTTP health checking. (see below for nested schema)
+	HTTPHealthChecks *HTTPHealthChecksInitParameters `json:"httpHealthChecks,omitempty" tf:"http_health_checks,omitempty"`
 
 	// (Number) Healthy threshold of the health checking.
 	// Healthy threshold of the health checking.
@@ -38,6 +45,13 @@ type ActiveHealthCheckInitParameters struct {
 
 type ActiveHealthCheckObservation struct {
 
+	// (Number) Overrides the default port used for health check probes.
+	// Overrides the default port used for health check probes.
+	AltPort *float64 `json:"altPort,omitempty" tf:"alt_port,omitempty"`
+
+	// (Attributes) Options for the HTTP health checking. (see below for nested schema)
+	HTTPHealthChecks *HTTPHealthChecksObservation `json:"httpHealthChecks,omitempty" tf:"http_health_checks,omitempty"`
+
 	// (Number) Healthy threshold of the health checking.
 	// Healthy threshold of the health checking.
 	HealthyThreshold *float64 `json:"healthyThreshold,omitempty" tf:"healthy_threshold,omitempty"`
@@ -61,6 +75,15 @@ type ActiveHealthCheckObservation struct {
 
 type ActiveHealthCheckParameters struct {
 
+	// (Number) Overrides the default port used for health check probes.
+	// Overrides the default port used for health check probes.
+	// +kubebuilder:validation:Optional
+	AltPort *float64 `json:"altPort,omitempty" tf:"alt_port,omitempty"`
+
+	// (Attributes) Options for the HTTP health checking. (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	HTTPHealthChecks *HTTPHealthChecksParameters `json:"httpHealthChecks,omitempty" tf:"http_health_checks,omitempty"`
+
 	// (Number) Healthy threshold of the health checking.
 	// Healthy threshold of the health checking.
 	// +kubebuilder:validation:Optional
@@ -85,6 +108,71 @@ type ActiveHealthCheckParameters struct {
 	// Unhealthy threshold of the health checking.
 	// +kubebuilder:validation:Optional
 	UnhealthyThreshold *float64 `json:"unhealthyThreshold,omitempty" tf:"unhealthy_threshold,omitempty"`
+}
+
+type ErrorsInitParameters struct {
+}
+
+type ErrorsObservation struct {
+
+	// (String) The error description contains additional helpful user information to fix the error state of the Load Balancer.
+	// The error description contains additional helpful user information to fix the error state of the Load Balancer.
+	Description *string `json:"description,omitempty" tf:"description,omitempty"`
+
+	// (String) The error type specifies which part of the Load Balancer encountered the error.
+	// The error type specifies which part of the Load Balancer encountered the error.
+	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+}
+
+type ErrorsParameters struct {
+}
+
+type HTTPHealthChecksInitParameters struct {
+
+	// (Set of String) List of HTTP status codes that indicate a healthy response.
+	// List of HTTP status codes that indicate a healthy response.
+	// +listType=set
+	OkStatus []*string `json:"okStatus,omitempty" tf:"ok_status,omitempty"`
+
+	// (String) Path to send the health check request to.
+	// Path to send the health check request to.
+	Path *string `json:"path,omitempty" tf:"path,omitempty"`
+
+	// (Attributes) TLS configuration for HTTP health checks. (see below for nested schema)
+	TLS *TLSInitParameters `json:"tls,omitempty" tf:"tls,omitempty"`
+}
+
+type HTTPHealthChecksObservation struct {
+
+	// (Set of String) List of HTTP status codes that indicate a healthy response.
+	// List of HTTP status codes that indicate a healthy response.
+	// +listType=set
+	OkStatus []*string `json:"okStatus,omitempty" tf:"ok_status,omitempty"`
+
+	// (String) Path to send the health check request to.
+	// Path to send the health check request to.
+	Path *string `json:"path,omitempty" tf:"path,omitempty"`
+
+	// (Attributes) TLS configuration for HTTP health checks. (see below for nested schema)
+	TLS *TLSObservation `json:"tls,omitempty" tf:"tls,omitempty"`
+}
+
+type HTTPHealthChecksParameters struct {
+
+	// (Set of String) List of HTTP status codes that indicate a healthy response.
+	// List of HTTP status codes that indicate a healthy response.
+	// +kubebuilder:validation:Optional
+	// +listType=set
+	OkStatus []*string `json:"okStatus" tf:"ok_status,omitempty"`
+
+	// (String) Path to send the health check request to.
+	// Path to send the health check request to.
+	// +kubebuilder:validation:Optional
+	Path *string `json:"path" tf:"path,omitempty"`
+
+	// (Attributes) TLS configuration for HTTP health checks. (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	TLS *TLSParameters `json:"tls,omitempty" tf:"tls,omitempty"`
 }
 
 type ListenersInitParameters struct {
@@ -185,6 +273,11 @@ type LoadBalancerInitParameters struct {
 	// External Load Balancer IP address where this Load Balancer is exposed.
 	ExternalAddress *string `json:"externalAddress,omitempty" tf:"external_address,omitempty"`
 
+	// defined metadata as key-value pairs. Label count cannot exceed 64 per Load Balancer.
+	// Labels represent user-defined metadata as key-value pairs. Label count cannot exceed 64 per Load Balancer.
+	// +mapType=granular
+	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
+
 	// (Attributes List) List of all listeners which will accept traffic. Limited to 20. (see below for nested schema)
 	Listeners []ListenersInitParameters `json:"listeners,omitempty" tf:"listeners,omitempty"`
 
@@ -210,11 +303,11 @@ type LoadBalancerInitParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) The resource region. If not defined, the provider region is used.
 	// The resource region. If not defined, the provider region is used.
@@ -230,12 +323,20 @@ type LoadBalancerObservation struct {
 	// If set to true, this will disable the automatic assignment of a security group to the load balancer's targets. This option is primarily used to allow targets that are not within the load balancer's own network or SNA (STACKIT network area). When this is enabled, you are fully responsible for ensuring network connectivity to the targets, including managing all routing and security group rules manually. This setting cannot be changed after the load balancer is created.
 	DisableSecurityGroupAssignment *bool `json:"disableSecurityGroupAssignment,omitempty" tf:"disable_security_group_assignment,omitempty"`
 
+	// (Attributes Set) Reports all errors a Load Balancer has. (see below for nested schema)
+	Errors []ErrorsObservation `json:"errors,omitempty" tf:"errors,omitempty"`
+
 	// (String) External Load Balancer IP address where this Load Balancer is exposed.
 	// External Load Balancer IP address where this Load Balancer is exposed.
 	ExternalAddress *string `json:"externalAddress,omitempty" tf:"external_address,omitempty"`
 
 	// It is structured as "project_id","region","name".
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+
+	// defined metadata as key-value pairs. Label count cannot exceed 64 per Load Balancer.
+	// Labels represent user-defined metadata as key-value pairs. Label count cannot exceed 64 per Load Balancer.
+	// +mapType=granular
+	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
 
 	// (Attributes List) List of all listeners which will accept traffic. Limited to 20. (see below for nested schema)
 	Listeners []ListenersObservation `json:"listeners,omitempty" tf:"listeners,omitempty"`
@@ -274,6 +375,10 @@ type LoadBalancerObservation struct {
 	// The ID of the automatically created security group that allows the targets to receive traffic from the LoadBalancer. Useful when disableTargetSecurityGroupAssignment=true to manually assign this security groups to targets.
 	SecurityGroupID *string `json:"securityGroupId,omitempty" tf:"security_group_id,omitempty"`
 
+	// (String) Status of the Load Balancer.
+	// Status of the Load Balancer.
+	Status *string `json:"status,omitempty" tf:"status,omitempty"`
+
 	// (Attributes List) List of all target pools which will be used in the Load Balancer. Limited to 20. (see below for nested schema)
 	TargetPools []TargetPoolsObservation `json:"targetPools,omitempty" tf:"target_pools,omitempty"`
 
@@ -293,6 +398,12 @@ type LoadBalancerParameters struct {
 	// External Load Balancer IP address where this Load Balancer is exposed.
 	// +kubebuilder:validation:Optional
 	ExternalAddress *string `json:"externalAddress,omitempty" tf:"external_address,omitempty"`
+
+	// defined metadata as key-value pairs. Label count cannot exceed 64 per Load Balancer.
+	// Labels represent user-defined metadata as key-value pairs. Label count cannot exceed 64 per Load Balancer.
+	// +kubebuilder:validation:Optional
+	// +mapType=granular
+	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
 
 	// (Attributes List) List of all listeners which will accept traffic. Limited to 20. (see below for nested schema)
 	// +kubebuilder:validation:Optional
@@ -325,11 +436,11 @@ type LoadBalancerParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) The resource region. If not defined, the provider region is used.
 	// The resource region. If not defined, the provider region is used.
@@ -482,6 +593,14 @@ type OptionsInitParameters struct {
 	// +listType=set
 	ACL []*string `json:"acl,omitempty" tf:"acl,omitempty"`
 
+	// request access logs on the Load Balancer. Defaults to false.
+	// Enable per-request access logs on the Load Balancer. Defaults to false.
+	AccessLogs *bool `json:"accessLogs,omitempty" tf:"access_logs,omitempty"`
+
+	// (Boolean) This option automates the handling of the external IP address for a Load Balancer. If set to true a new IP address will be automatically created. It will also be automatically deleted when the Load Balancer is deleted.
+	// This option automates the handling of the external IP address for a Load Balancer. If set to true a new IP address will be automatically created. It will also be automatically deleted when the Load Balancer is deleted.
+	EphemeralAddress *bool `json:"ephemeralAddress,omitempty" tf:"ephemeral_address,omitempty"`
+
 	// (Attributes) We offer Load Balancer metrics observability via ARGUS or external solutions. Not changeable after creation. (see below for nested schema)
 	Observability *ObservabilityInitParameters `json:"observability,omitempty" tf:"observability,omitempty"`
 
@@ -496,6 +615,14 @@ type OptionsObservation struct {
 	// Load Balancer is accessible only from an IP address in this range.
 	// +listType=set
 	ACL []*string `json:"acl,omitempty" tf:"acl,omitempty"`
+
+	// request access logs on the Load Balancer. Defaults to false.
+	// Enable per-request access logs on the Load Balancer. Defaults to false.
+	AccessLogs *bool `json:"accessLogs,omitempty" tf:"access_logs,omitempty"`
+
+	// (Boolean) This option automates the handling of the external IP address for a Load Balancer. If set to true a new IP address will be automatically created. It will also be automatically deleted when the Load Balancer is deleted.
+	// This option automates the handling of the external IP address for a Load Balancer. If set to true a new IP address will be automatically created. It will also be automatically deleted when the Load Balancer is deleted.
+	EphemeralAddress *bool `json:"ephemeralAddress,omitempty" tf:"ephemeral_address,omitempty"`
 
 	// (Attributes) We offer Load Balancer metrics observability via ARGUS or external solutions. Not changeable after creation. (see below for nested schema)
 	Observability *ObservabilityObservation `json:"observability,omitempty" tf:"observability,omitempty"`
@@ -512,6 +639,16 @@ type OptionsParameters struct {
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	ACL []*string `json:"acl,omitempty" tf:"acl,omitempty"`
+
+	// request access logs on the Load Balancer. Defaults to false.
+	// Enable per-request access logs on the Load Balancer. Defaults to false.
+	// +kubebuilder:validation:Optional
+	AccessLogs *bool `json:"accessLogs,omitempty" tf:"access_logs,omitempty"`
+
+	// (Boolean) This option automates the handling of the external IP address for a Load Balancer. If set to true a new IP address will be automatically created. It will also be automatically deleted when the Load Balancer is deleted.
+	// This option automates the handling of the external IP address for a Load Balancer. If set to true a new IP address will be automatically created. It will also be automatically deleted when the Load Balancer is deleted.
+	// +kubebuilder:validation:Optional
+	EphemeralAddress *bool `json:"ephemeralAddress,omitempty" tf:"ephemeral_address,omitempty"`
 
 	// (Attributes) We offer Load Balancer metrics observability via ARGUS or external solutions. Not changeable after creation. (see below for nested schema)
 	// +kubebuilder:validation:Optional
@@ -587,6 +724,54 @@ type TCPParameters struct {
 	// Time after which an idle connection is closed. The default value is set to 300 seconds, and the maximum value is 3600 seconds. The format is a duration and the unit must be seconds. Example: 30s
 	// +kubebuilder:validation:Optional
 	IdleTimeout *string `json:"idleTimeout,omitempty" tf:"idle_timeout,omitempty"`
+}
+
+type TLSInitParameters struct {
+
+	// trusted CAs. enabled needs to be set to true and skip_certificate_validation to false for this option.
+	// Specifies a custom Certificate Authority (CA). When provided, the health check will trust certificates signed by this CA, in addition to any system-trusted CAs. `enabled` needs to be set to true and `skip_certificate_validation` to false for this option.
+	CustomCA *string `json:"customCa,omitempty" tf:"custom_ca,omitempty"`
+
+	// (Boolean) Enable TLS for HTTP health checks.
+	// Enable TLS for HTTP health checks.
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (Boolean) Bypass certificate validation for TLS HTTP health checks. This option is insecure and meant for testing purposes only.
+	// Bypass certificate validation for TLS HTTP health checks. This option is insecure and meant for testing purposes only.
+	SkipCertificateValidation *bool `json:"skipCertificateValidation,omitempty" tf:"skip_certificate_validation,omitempty"`
+}
+
+type TLSObservation struct {
+
+	// trusted CAs. enabled needs to be set to true and skip_certificate_validation to false for this option.
+	// Specifies a custom Certificate Authority (CA). When provided, the health check will trust certificates signed by this CA, in addition to any system-trusted CAs. `enabled` needs to be set to true and `skip_certificate_validation` to false for this option.
+	CustomCA *string `json:"customCa,omitempty" tf:"custom_ca,omitempty"`
+
+	// (Boolean) Enable TLS for HTTP health checks.
+	// Enable TLS for HTTP health checks.
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (Boolean) Bypass certificate validation for TLS HTTP health checks. This option is insecure and meant for testing purposes only.
+	// Bypass certificate validation for TLS HTTP health checks. This option is insecure and meant for testing purposes only.
+	SkipCertificateValidation *bool `json:"skipCertificateValidation,omitempty" tf:"skip_certificate_validation,omitempty"`
+}
+
+type TLSParameters struct {
+
+	// trusted CAs. enabled needs to be set to true and skip_certificate_validation to false for this option.
+	// Specifies a custom Certificate Authority (CA). When provided, the health check will trust certificates signed by this CA, in addition to any system-trusted CAs. `enabled` needs to be set to true and `skip_certificate_validation` to false for this option.
+	// +kubebuilder:validation:Optional
+	CustomCA *string `json:"customCa,omitempty" tf:"custom_ca,omitempty"`
+
+	// (Boolean) Enable TLS for HTTP health checks.
+	// Enable TLS for HTTP health checks.
+	// +kubebuilder:validation:Optional
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (Boolean) Bypass certificate validation for TLS HTTP health checks. This option is insecure and meant for testing purposes only.
+	// Bypass certificate validation for TLS HTTP health checks. This option is insecure and meant for testing purposes only.
+	// +kubebuilder:validation:Optional
+	SkipCertificateValidation *bool `json:"skipCertificateValidation,omitempty" tf:"skip_certificate_validation,omitempty"`
 }
 
 type TargetPoolsInitParameters struct {
@@ -713,8 +898,8 @@ type UDPParameters struct {
 
 // LoadBalancerSpec defines the desired state of LoadBalancer
 type LoadBalancerSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     LoadBalancerParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   LoadBalancerParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -730,8 +915,8 @@ type LoadBalancerSpec struct {
 
 // LoadBalancerStatus defines the observed state of LoadBalancer.
 type LoadBalancerStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        LoadBalancerObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               LoadBalancerObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

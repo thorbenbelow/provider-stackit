@@ -1,4 +1,4 @@
-apiVersion: kms.stackit.kubee.dev/v1alpha1
+apiVersion: kms.stackit.crossplane.io/v1alpha1
 kind: Key
 metadata:
   annotations:

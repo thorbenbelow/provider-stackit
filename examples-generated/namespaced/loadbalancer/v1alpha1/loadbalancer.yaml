@@ -1,4 +1,4 @@
-apiVersion: loadbalancer.stackit.m.kubee.dev/v1alpha1
+apiVersion: loadbalancer.stackit.m.crossplane.io/v1alpha1
 kind: LoadBalancer
 metadata:
   annotations:
@@ -10,6 +10,8 @@ metadata:
 spec:
   forProvider:
     externalAddress: ${stackit_public_ip.public-ip.ip}
+    labels:
+      key: value
     listeners:
     - displayName: example-listener
       port: 80
@@ -22,6 +24,7 @@ spec:
     - networkId: ${stackit_network.example_network.network_id}
       role: ROLE_LISTENERS_AND_TARGETS
     options:
+      accessLogs: true
       privateNetworkOnly: false
     planId: p10
     projectIdSelector:
@@ -29,7 +32,15 @@ spec:
         testing.upbound.io/example-name: example
     targetPools:
     - activeHealthCheck:
+        altPort: 8080
         healthyThreshold: 10
+        httpHealthChecks:
+          okStatus:
+          - "200"
+          path: /health
+          tls:
+            customCa: ${chomp(file("path/to/PEM_formatted_CA"))}
+            enabled: true
         interval: 3s
         intervalJitter: 3s
         timeout: 3s
@@ -42,7 +53,7 @@ spec:
 
 ---
 
-apiVersion: iaas.stackit.m.kubee.dev/v1alpha1
+apiVersion: iaas.stackit.m.crossplane.io/v1alpha1
 kind: KeyPair
 metadata:
   annotations:
@@ -58,7 +69,7 @@ spec:
 
 ---
 
-apiVersion: iaas.stackit.m.kubee.dev/v1alpha1
+apiVersion: iaas.stackit.m.crossplane.io/v1alpha1
 kind: Network
 metadata:
   annotations:
@@ -82,7 +93,7 @@ spec:
 
 ---
 
-apiVersion: iaas.stackit.m.kubee.dev/v1alpha1
+apiVersion: iaas.stackit.m.crossplane.io/v1alpha1
 kind: Network
 metadata:
   annotations:
@@ -104,7 +115,7 @@ spec:
 
 ---
 
-apiVersion: iaas.stackit.m.kubee.dev/v1alpha1
+apiVersion: iaas.stackit.m.crossplane.io/v1alpha1
 kind: Network
 metadata:
   annotations:
@@ -125,7 +136,7 @@ spec:
 
 ---
 
-apiVersion: iaas.stackit.m.kubee.dev/v1alpha1
+apiVersion: iaas.stackit.m.crossplane.io/v1alpha1
 kind: NetworkInterface
 metadata:
   annotations:
@@ -147,7 +158,7 @@ spec:
 
 ---
 
-apiVersion: iaas.stackit.m.kubee.dev/v1alpha1
+apiVersion: iaas.stackit.m.crossplane.io/v1alpha1
 kind: PublicIP
 metadata:
   annotations:
@@ -164,7 +175,7 @@ spec:
 
 ---
 
-apiVersion: iaas.stackit.m.kubee.dev/v1alpha1
+apiVersion: iaas.stackit.m.crossplane.io/v1alpha1
 kind: PublicIP
 metadata:
   annotations:
@@ -181,7 +192,7 @@ spec:
 
 ---
 
-apiVersion: iaas.stackit.m.kubee.dev/v1alpha1
+apiVersion: iaas.stackit.m.crossplane.io/v1alpha1
 kind: SecurityGroup
 metadata:
   annotations:
@@ -200,7 +211,7 @@ spec:
 
 ---
 
-apiVersion: iaas.stackit.m.kubee.dev/v1alpha1
+apiVersion: iaas.stackit.m.crossplane.io/v1alpha1
 kind: SecurityGroupRule
 metadata:
   annotations:
@@ -229,7 +240,7 @@ spec:
 
 ---
 
-apiVersion: iaas.stackit.m.kubee.dev/v1alpha1
+apiVersion: iaas.stackit.m.crossplane.io/v1alpha1
 kind: Server
 metadata:
   annotations:
@@ -243,7 +254,7 @@ spec:
     availabilityZone: xxxx-x
     bootVolume:
       size: 64
-      sourceId: 7b10e105-295b-4369-b6e0-567ec940a02b
+      sourceId: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
       sourceType: image
     keypairNameSelector:
       matchLabels:
@@ -258,7 +269,7 @@ spec:
 
 ---
 
-apiVersion: iaas.stackit.m.kubee.dev/v1alpha1
+apiVersion: iaas.stackit.m.crossplane.io/v1alpha1
 kind: Server
 metadata:
   annotations:

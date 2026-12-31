@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type BGPInitParameters struct {
@@ -54,11 +53,11 @@ type ConnectionInitParameters struct {
 
 	// Reference to a Gateway in vpn to populate gatewayId.
 	// +kubebuilder:validation:Optional
-	GatewayIDRef *v1.NamespacedReference `json:"gatewayIdRef,omitempty" tf:"-"`
+	GatewayIDRef *v2.NamespacedReference `json:"gatewayIdRef,omitempty" tf:"-"`
 
 	// Selector for a Gateway in vpn to populate gatewayId.
 	// +kubebuilder:validation:Optional
-	GatewayIDSelector *v1.NamespacedSelector `json:"gatewayIdSelector,omitempty" tf:"-"`
+	GatewayIDSelector *v2.NamespacedSelector `json:"gatewayIdSelector,omitempty" tf:"-"`
 
 	// (Map of String) Map of custom labels.
 	// Map of custom labels.
@@ -77,11 +76,11 @@ type ConnectionInitParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) STACKIT region.
 	// STACKIT region.
@@ -176,11 +175,11 @@ type ConnectionParameters struct {
 
 	// Reference to a Gateway in vpn to populate gatewayId.
 	// +kubebuilder:validation:Optional
-	GatewayIDRef *v1.NamespacedReference `json:"gatewayIdRef,omitempty" tf:"-"`
+	GatewayIDRef *v2.NamespacedReference `json:"gatewayIdRef,omitempty" tf:"-"`
 
 	// Selector for a Gateway in vpn to populate gatewayId.
 	// +kubebuilder:validation:Optional
-	GatewayIDSelector *v1.NamespacedSelector `json:"gatewayIdSelector,omitempty" tf:"-"`
+	GatewayIDSelector *v2.NamespacedSelector `json:"gatewayIdSelector,omitempty" tf:"-"`
 
 	// (Map of String) Map of custom labels.
 	// Map of custom labels.
@@ -202,11 +201,11 @@ type ConnectionParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) STACKIT region.
 	// STACKIT region.
@@ -431,11 +430,11 @@ type Tunnel1InitParameters struct {
 
 	// shared key for the IPsec tunnel. Minimum 20 characters. Write-only argument pre_shared_key_wo should be preferred.
 	// Pre-shared key for the IPsec tunnel. Minimum 20 characters. Write-only argument `pre_shared_key_wo` should be preferred.
-	PreSharedKeySecretRef *v1.LocalSecretKeySelector `json:"preSharedKeySecretRef,omitempty" tf:"-"`
+	PreSharedKeySecretRef *v2.LocalSecretKeySelector `json:"preSharedKeySecretRef,omitempty" tf:"-"`
 
 	// only) Pre-shared key for the IPsec tunnel. Minimum 20 characters. Write-only - never stored in state and never returned by the API. To rotate the key, update this value AND increment pre_shared_key_wo_version. Changing this field alone will NOT trigger an update.
 	// Pre-shared key for the IPsec tunnel. Minimum 20 characters. Write-only - never stored in state and never returned by the API. To rotate the key, update this value AND increment pre_shared_key_wo_version. Changing this field alone will NOT trigger an update.
-	PreSharedKeyWoSecretRef *v1.LocalSecretKeySelector `json:"preSharedKeyWoSecretRef,omitempty" tf:"-"`
+	PreSharedKeyWoSecretRef *v2.LocalSecretKeySelector `json:"preSharedKeyWoSecretRef,omitempty" tf:"-"`
 
 	// managed rotation counter for the pre-shared key. Must be incremented every time pre_shared_key_wo is changed.
 	// User-managed rotation counter for the pre-shared key. Must be incremented every time pre_shared_key_wo is changed.
@@ -490,12 +489,12 @@ type Tunnel1Parameters struct {
 	// shared key for the IPsec tunnel. Minimum 20 characters. Write-only argument pre_shared_key_wo should be preferred.
 	// Pre-shared key for the IPsec tunnel. Minimum 20 characters. Write-only argument `pre_shared_key_wo` should be preferred.
 	// +kubebuilder:validation:Optional
-	PreSharedKeySecretRef *v1.LocalSecretKeySelector `json:"preSharedKeySecretRef,omitempty" tf:"-"`
+	PreSharedKeySecretRef *v2.LocalSecretKeySelector `json:"preSharedKeySecretRef,omitempty" tf:"-"`
 
 	// only) Pre-shared key for the IPsec tunnel. Minimum 20 characters. Write-only - never stored in state and never returned by the API. To rotate the key, update this value AND increment pre_shared_key_wo_version. Changing this field alone will NOT trigger an update.
 	// Pre-shared key for the IPsec tunnel. Minimum 20 characters. Write-only - never stored in state and never returned by the API. To rotate the key, update this value AND increment pre_shared_key_wo_version. Changing this field alone will NOT trigger an update.
 	// +kubebuilder:validation:Optional
-	PreSharedKeyWoSecretRef *v1.LocalSecretKeySelector `json:"preSharedKeyWoSecretRef,omitempty" tf:"-"`
+	PreSharedKeyWoSecretRef *v2.LocalSecretKeySelector `json:"preSharedKeyWoSecretRef,omitempty" tf:"-"`
 
 	// managed rotation counter for the pre-shared key. Must be incremented every time pre_shared_key_wo is changed.
 	// User-managed rotation counter for the pre-shared key. Must be incremented every time pre_shared_key_wo is changed.
@@ -546,11 +545,11 @@ type Tunnel2InitParameters struct {
 
 	// shared key for the IPsec tunnel. Minimum 20 characters. Write-only argument pre_shared_key_wo should be preferred.
 	// Pre-shared key for the IPsec tunnel. Minimum 20 characters. Write-only argument `pre_shared_key_wo` should be preferred.
-	PreSharedKeySecretRef *v1.LocalSecretKeySelector `json:"preSharedKeySecretRef,omitempty" tf:"-"`
+	PreSharedKeySecretRef *v2.LocalSecretKeySelector `json:"preSharedKeySecretRef,omitempty" tf:"-"`
 
 	// only) Pre-shared key for the IPsec tunnel. Minimum 20 characters. Write-only - never stored in state and never returned by the API. To rotate the key, update this value AND increment pre_shared_key_wo_version. Changing this field alone will NOT trigger an update.
 	// Pre-shared key for the IPsec tunnel. Minimum 20 characters. Write-only - never stored in state and never returned by the API. To rotate the key, update this value AND increment pre_shared_key_wo_version. Changing this field alone will NOT trigger an update.
-	PreSharedKeyWoSecretRef *v1.LocalSecretKeySelector `json:"preSharedKeyWoSecretRef,omitempty" tf:"-"`
+	PreSharedKeyWoSecretRef *v2.LocalSecretKeySelector `json:"preSharedKeyWoSecretRef,omitempty" tf:"-"`
 
 	// managed rotation counter for the pre-shared key. Must be incremented every time pre_shared_key_wo is changed.
 	// User-managed rotation counter for the pre-shared key. Must be incremented every time pre_shared_key_wo is changed.
@@ -605,12 +604,12 @@ type Tunnel2Parameters struct {
 	// shared key for the IPsec tunnel. Minimum 20 characters. Write-only argument pre_shared_key_wo should be preferred.
 	// Pre-shared key for the IPsec tunnel. Minimum 20 characters. Write-only argument `pre_shared_key_wo` should be preferred.
 	// +kubebuilder:validation:Optional
-	PreSharedKeySecretRef *v1.LocalSecretKeySelector `json:"preSharedKeySecretRef,omitempty" tf:"-"`
+	PreSharedKeySecretRef *v2.LocalSecretKeySelector `json:"preSharedKeySecretRef,omitempty" tf:"-"`
 
 	// only) Pre-shared key for the IPsec tunnel. Minimum 20 characters. Write-only - never stored in state and never returned by the API. To rotate the key, update this value AND increment pre_shared_key_wo_version. Changing this field alone will NOT trigger an update.
 	// Pre-shared key for the IPsec tunnel. Minimum 20 characters. Write-only - never stored in state and never returned by the API. To rotate the key, update this value AND increment pre_shared_key_wo_version. Changing this field alone will NOT trigger an update.
 	// +kubebuilder:validation:Optional
-	PreSharedKeyWoSecretRef *v1.LocalSecretKeySelector `json:"preSharedKeyWoSecretRef,omitempty" tf:"-"`
+	PreSharedKeyWoSecretRef *v2.LocalSecretKeySelector `json:"preSharedKeyWoSecretRef,omitempty" tf:"-"`
 
 	// managed rotation counter for the pre-shared key. Must be incremented every time pre_shared_key_wo is changed.
 	// User-managed rotation counter for the pre-shared key. Must be incremented every time pre_shared_key_wo is changed.
@@ -825,8 +824,8 @@ type ConnectionSpec struct {
 
 // ConnectionStatus defines the observed state of Connection.
 type ConnectionStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ConnectionObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ConnectionObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

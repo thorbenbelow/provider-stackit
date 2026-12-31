@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type InstanceRoleBindingV1InitParameters struct {
@@ -28,11 +27,11 @@ type InstanceRoleBindingV1InitParameters struct {
 
 	// Reference to a Instance in secretsmanager to populate resourceId.
 	// +kubebuilder:validation:Optional
-	ResourceIDRef *v1.NamespacedReference `json:"resourceIdRef,omitempty" tf:"-"`
+	ResourceIDRef *v2.NamespacedReference `json:"resourceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in secretsmanager to populate resourceId.
 	// +kubebuilder:validation:Optional
-	ResourceIDSelector *v1.NamespacedSelector `json:"resourceIdSelector,omitempty" tf:"-"`
+	ResourceIDSelector *v2.NamespacedSelector `json:"resourceIdSelector,omitempty" tf:"-"`
 
 	// (String) A valid role defined for the resource.
 	// A valid role defined for the resource.
@@ -81,11 +80,11 @@ type InstanceRoleBindingV1Parameters struct {
 
 	// Reference to a Instance in secretsmanager to populate resourceId.
 	// +kubebuilder:validation:Optional
-	ResourceIDRef *v1.NamespacedReference `json:"resourceIdRef,omitempty" tf:"-"`
+	ResourceIDRef *v2.NamespacedReference `json:"resourceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in secretsmanager to populate resourceId.
 	// +kubebuilder:validation:Optional
-	ResourceIDSelector *v1.NamespacedSelector `json:"resourceIdSelector,omitempty" tf:"-"`
+	ResourceIDSelector *v2.NamespacedSelector `json:"resourceIdSelector,omitempty" tf:"-"`
 
 	// (String) A valid role defined for the resource.
 	// A valid role defined for the resource.
@@ -117,8 +116,8 @@ type InstanceRoleBindingV1Spec struct {
 
 // InstanceRoleBindingV1Status defines the observed state of InstanceRoleBindingV1.
 type InstanceRoleBindingV1Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        InstanceRoleBindingV1Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               InstanceRoleBindingV1Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

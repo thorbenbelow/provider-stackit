@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type DestinationInitParameters struct {
@@ -66,11 +66,11 @@ type NetworkAreaRouteInitParameters struct {
 
 	// Reference to a NetworkArea in iaas to populate networkAreaId.
 	// +kubebuilder:validation:Optional
-	NetworkAreaIDRef *v1.Reference `json:"networkAreaIdRef,omitempty" tf:"-"`
+	NetworkAreaIDRef *v2.Reference `json:"networkAreaIdRef,omitempty" tf:"-"`
 
 	// Selector for a NetworkArea in iaas to populate networkAreaId.
 	// +kubebuilder:validation:Optional
-	NetworkAreaIDSelector *v1.Selector `json:"networkAreaIdSelector,omitempty" tf:"-"`
+	NetworkAreaIDSelector *v2.Selector `json:"networkAreaIdSelector,omitempty" tf:"-"`
 
 	// (Attributes) Next hop destination. (see below for nested schema)
 	NextHop *NextHopInitParameters `json:"nextHop,omitempty" tf:"next_hop,omitempty"`
@@ -138,11 +138,11 @@ type NetworkAreaRouteParameters struct {
 
 	// Reference to a NetworkArea in iaas to populate networkAreaId.
 	// +kubebuilder:validation:Optional
-	NetworkAreaIDRef *v1.Reference `json:"networkAreaIdRef,omitempty" tf:"-"`
+	NetworkAreaIDRef *v2.Reference `json:"networkAreaIdRef,omitempty" tf:"-"`
 
 	// Selector for a NetworkArea in iaas to populate networkAreaId.
 	// +kubebuilder:validation:Optional
-	NetworkAreaIDSelector *v1.Selector `json:"networkAreaIdSelector,omitempty" tf:"-"`
+	NetworkAreaIDSelector *v2.Selector `json:"networkAreaIdSelector,omitempty" tf:"-"`
 
 	// (Attributes) Next hop destination. (see below for nested schema)
 	// +kubebuilder:validation:Optional
@@ -196,8 +196,8 @@ type NextHopParameters struct {
 
 // NetworkAreaRouteSpec defines the desired state of NetworkAreaRoute
 type NetworkAreaRouteSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     NetworkAreaRouteParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   NetworkAreaRouteParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -213,8 +213,8 @@ type NetworkAreaRouteSpec struct {
 
 // NetworkAreaRouteStatus defines the observed state of NetworkAreaRoute.
 type NetworkAreaRouteStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        NetworkAreaRouteObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               NetworkAreaRouteObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

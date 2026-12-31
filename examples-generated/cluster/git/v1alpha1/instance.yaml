@@ -1,4 +1,4 @@
-apiVersion: git.stackit.kubee.dev/v1alpha1
+apiVersion: git.stackit.crossplane.io/v1alpha1
 kind: Instance
 metadata:
   annotations:

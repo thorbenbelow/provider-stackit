@@ -1,4 +1,4 @@
-apiVersion: alb.stackit.kubee.dev/v1alpha1
+apiVersion: alb.stackit.crossplane.io/v1alpha1
 kind: WAFConfiguration
 metadata:
   annotations:
@@ -23,7 +23,7 @@ spec:
 
 ---
 
-apiVersion: alb.stackit.kubee.dev/v1alpha1
+apiVersion: alb.stackit.crossplane.io/v1alpha1
 kind: WAFCustomRuleGroup
 metadata:
   annotations:
@@ -48,7 +48,7 @@ spec:
 
 ---
 
-apiVersion: alb.stackit.kubee.dev/v1alpha1
+apiVersion: alb.stackit.crossplane.io/v1alpha1
 kind: WAFManagedRuleSet
 metadata:
   annotations:

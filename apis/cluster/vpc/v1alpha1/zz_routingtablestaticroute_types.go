@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type DestinationInitParameters struct {
@@ -104,11 +104,11 @@ type RoutingTableStaticRouteInitParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) The region of the static route.
 	// The region of the static route.
@@ -122,11 +122,11 @@ type RoutingTableStaticRouteInitParameters struct {
 
 	// Reference to a RoutingTable in vpc to populate routingTableId.
 	// +kubebuilder:validation:Optional
-	RoutingTableIDRef *v1.Reference `json:"routingTableIdRef,omitempty" tf:"-"`
+	RoutingTableIDRef *v2.Reference `json:"routingTableIdRef,omitempty" tf:"-"`
 
 	// Selector for a RoutingTable in vpc to populate routingTableId.
 	// +kubebuilder:validation:Optional
-	RoutingTableIDSelector *v1.Selector `json:"routingTableIdSelector,omitempty" tf:"-"`
+	RoutingTableIDSelector *v2.Selector `json:"routingTableIdSelector,omitempty" tf:"-"`
 
 	// (Attributes) (see below for nested schema)
 	Timeouts *RoutingTableStaticRouteTimeoutsInitParameters `json:"timeouts,omitempty" tf:"timeouts,omitempty"`
@@ -139,11 +139,11 @@ type RoutingTableStaticRouteInitParameters struct {
 
 	// Reference to a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDRef *v1.Reference `json:"vpcIdRef,omitempty" tf:"-"`
+	VPCIDRef *v2.Reference `json:"vpcIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDSelector *v1.Selector `json:"vpcIdSelector,omitempty" tf:"-"`
+	VPCIDSelector *v2.Selector `json:"vpcIdSelector,omitempty" tf:"-"`
 }
 
 type RoutingTableStaticRouteObservation struct {
@@ -211,11 +211,11 @@ type RoutingTableStaticRouteParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) The region of the static route.
 	// The region of the static route.
@@ -231,11 +231,11 @@ type RoutingTableStaticRouteParameters struct {
 
 	// Reference to a RoutingTable in vpc to populate routingTableId.
 	// +kubebuilder:validation:Optional
-	RoutingTableIDRef *v1.Reference `json:"routingTableIdRef,omitempty" tf:"-"`
+	RoutingTableIDRef *v2.Reference `json:"routingTableIdRef,omitempty" tf:"-"`
 
 	// Selector for a RoutingTable in vpc to populate routingTableId.
 	// +kubebuilder:validation:Optional
-	RoutingTableIDSelector *v1.Selector `json:"routingTableIdSelector,omitempty" tf:"-"`
+	RoutingTableIDSelector *v2.Selector `json:"routingTableIdSelector,omitempty" tf:"-"`
 
 	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
@@ -250,11 +250,11 @@ type RoutingTableStaticRouteParameters struct {
 
 	// Reference to a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDRef *v1.Reference `json:"vpcIdRef,omitempty" tf:"-"`
+	VPCIDRef *v2.Reference `json:"vpcIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDSelector *v1.Selector `json:"vpcIdSelector,omitempty" tf:"-"`
+	VPCIDSelector *v2.Selector `json:"vpcIdSelector,omitempty" tf:"-"`
 }
 
 type RoutingTableStaticRouteTimeoutsInitParameters struct {
@@ -320,8 +320,8 @@ type RoutingTableStaticRouteTimeoutsParameters struct {
 
 // RoutingTableStaticRouteSpec defines the desired state of RoutingTableStaticRoute
 type RoutingTableStaticRouteSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     RoutingTableStaticRouteParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   RoutingTableStaticRouteParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -337,8 +337,8 @@ type RoutingTableStaticRouteSpec struct {
 
 // RoutingTableStaticRouteStatus defines the observed state of RoutingTableStaticRoute.
 type RoutingTableStaticRouteStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        RoutingTableStaticRouteObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               RoutingTableStaticRouteObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

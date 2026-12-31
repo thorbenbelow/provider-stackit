@@ -1,4 +1,4 @@
-apiVersion: logme.stackit.m.kubee.dev/v1alpha1
+apiVersion: logme.stackit.m.crossplane.io/v1alpha1
 kind: Instance
 metadata:
   annotations:

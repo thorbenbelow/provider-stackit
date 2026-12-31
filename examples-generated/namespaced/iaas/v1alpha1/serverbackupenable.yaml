@@ -1,0 +1,17 @@
+apiVersion: iaas.stackit.m.crossplane.io/v1alpha1
+kind: ServerBackupEnable
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iaas/v1alpha1/serverbackupenable
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    serverIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example

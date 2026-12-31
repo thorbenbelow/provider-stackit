@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AccessKeyInitParameters struct {
@@ -21,7 +21,7 @@ type AccessKeyInitParameters struct {
 
 	// (String, Sensitive) S3 access key secret
 	// S3 access key secret
-	SecretSecretRef v1.SecretKeySelector `json:"secretSecretRef" tf:"-"`
+	SecretSecretRef v2.SecretKeySelector `json:"secretSecretRef" tf:"-"`
 }
 
 type AccessKeyObservation struct {
@@ -41,7 +41,7 @@ type AccessKeyParameters struct {
 	// (String, Sensitive) S3 access key secret
 	// S3 access key secret
 	// +kubebuilder:validation:Optional
-	SecretSecretRef v1.SecretKeySelector `json:"secretSecretRef" tf:"-"`
+	SecretSecretRef v2.SecretKeySelector `json:"secretSecretRef" tf:"-"`
 }
 
 type AttributesInitParameters struct {
@@ -109,7 +109,7 @@ type BasicAuthInitParameters struct {
 
 	// (String, Sensitive) OpenTelemetry basic auth username
 	// OpenTelemetry basic auth username
-	PasswordSecretRef v1.SecretKeySelector `json:"passwordSecretRef" tf:"-"`
+	PasswordSecretRef v2.SecretKeySelector `json:"passwordSecretRef" tf:"-"`
 
 	// (String) OpenTelemetry basic auth username
 	// OpenTelemetry basic auth username
@@ -128,7 +128,7 @@ type BasicAuthParameters struct {
 	// (String, Sensitive) OpenTelemetry basic auth username
 	// OpenTelemetry basic auth username
 	// +kubebuilder:validation:Optional
-	PasswordSecretRef v1.SecretKeySelector `json:"passwordSecretRef" tf:"-"`
+	PasswordSecretRef v2.SecretKeySelector `json:"passwordSecretRef" tf:"-"`
 
 	// (String) OpenTelemetry basic auth username
 	// OpenTelemetry basic auth username
@@ -209,11 +209,11 @@ type DestinationInitParameters struct {
 
 	// Reference to a Instance in telemetryrouter to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRef *v1.Reference `json:"instanceIdRef,omitempty" tf:"-"`
+	InstanceIDRef *v2.Reference `json:"instanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in telemetryrouter to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.Selector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.Selector `json:"instanceIdSelector,omitempty" tf:"-"`
 
 	// (String) STACKIT project ID associated with the TelemetryRouter instance
 	// STACKIT project ID associated with the TelemetryRouter instance
@@ -223,11 +223,11 @@ type DestinationInitParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) STACKIT region name the resource is located in. If not defined, the provider region is used.
 	// STACKIT region name the resource is located in. If not defined, the provider region is used.
@@ -304,11 +304,11 @@ type DestinationParameters struct {
 
 	// Reference to a Instance in telemetryrouter to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRef *v1.Reference `json:"instanceIdRef,omitempty" tf:"-"`
+	InstanceIDRef *v2.Reference `json:"instanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in telemetryrouter to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.Selector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.Selector `json:"instanceIdSelector,omitempty" tf:"-"`
 
 	// (String) STACKIT project ID associated with the TelemetryRouter instance
 	// STACKIT project ID associated with the TelemetryRouter instance
@@ -319,11 +319,11 @@ type DestinationParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) STACKIT region name the resource is located in. If not defined, the provider region is used.
 	// STACKIT region name the resource is located in. If not defined, the provider region is used.
@@ -357,7 +357,7 @@ type OpentelemetryInitParameters struct {
 
 	// (String, Sensitive) OpenTelemetry bearer token
 	// OpenTelemetry bearer token
-	BearerTokenSecretRef *v1.SecretKeySelector `json:"bearerTokenSecretRef,omitempty" tf:"-"`
+	BearerTokenSecretRef *v2.SecretKeySelector `json:"bearerTokenSecretRef,omitempty" tf:"-"`
 
 	// (String) OpenTelemetry destination URI
 	// OpenTelemetry destination URI
@@ -383,7 +383,7 @@ type OpentelemetryParameters struct {
 	// (String, Sensitive) OpenTelemetry bearer token
 	// OpenTelemetry bearer token
 	// +kubebuilder:validation:Optional
-	BearerTokenSecretRef *v1.SecretKeySelector `json:"bearerTokenSecretRef,omitempty" tf:"-"`
+	BearerTokenSecretRef *v2.SecretKeySelector `json:"bearerTokenSecretRef,omitempty" tf:"-"`
 
 	// (String) OpenTelemetry destination URI
 	// OpenTelemetry destination URI
@@ -438,8 +438,8 @@ type S3Parameters struct {
 
 // DestinationSpec defines the desired state of Destination
 type DestinationSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     DestinationParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   DestinationParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -455,8 +455,8 @@ type DestinationSpec struct {
 
 // DestinationStatus defines the observed state of Destination.
 type DestinationStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        DestinationObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               DestinationObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -6,284 +6,284 @@
 
 package v1alpha1
 
-import xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+import xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
 // GetCondition of this FolderCustomRole.
-func (mg *FolderCustomRole) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *FolderCustomRole) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this FolderCustomRole.
-func (mg *FolderCustomRole) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *FolderCustomRole) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this FolderCustomRole.
-func (mg *FolderCustomRole) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *FolderCustomRole) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this FolderCustomRole.
-func (mg *FolderCustomRole) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *FolderCustomRole) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this FolderCustomRole.
-func (mg *FolderCustomRole) SetConditions(c ...xpv1.Condition) {
+func (mg *FolderCustomRole) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this FolderCustomRole.
-func (mg *FolderCustomRole) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *FolderCustomRole) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this FolderCustomRole.
-func (mg *FolderCustomRole) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *FolderCustomRole) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this FolderCustomRole.
-func (mg *FolderCustomRole) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *FolderCustomRole) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this FolderRoleAssignment.
-func (mg *FolderRoleAssignment) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *FolderRoleAssignment) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this FolderRoleAssignment.
-func (mg *FolderRoleAssignment) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *FolderRoleAssignment) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this FolderRoleAssignment.
-func (mg *FolderRoleAssignment) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *FolderRoleAssignment) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this FolderRoleAssignment.
-func (mg *FolderRoleAssignment) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *FolderRoleAssignment) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this FolderRoleAssignment.
-func (mg *FolderRoleAssignment) SetConditions(c ...xpv1.Condition) {
+func (mg *FolderRoleAssignment) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this FolderRoleAssignment.
-func (mg *FolderRoleAssignment) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *FolderRoleAssignment) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this FolderRoleAssignment.
-func (mg *FolderRoleAssignment) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *FolderRoleAssignment) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this FolderRoleAssignment.
-func (mg *FolderRoleAssignment) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *FolderRoleAssignment) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this OrganizationCustomRole.
-func (mg *OrganizationCustomRole) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *OrganizationCustomRole) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this OrganizationCustomRole.
-func (mg *OrganizationCustomRole) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *OrganizationCustomRole) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this OrganizationCustomRole.
-func (mg *OrganizationCustomRole) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *OrganizationCustomRole) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this OrganizationCustomRole.
-func (mg *OrganizationCustomRole) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *OrganizationCustomRole) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this OrganizationCustomRole.
-func (mg *OrganizationCustomRole) SetConditions(c ...xpv1.Condition) {
+func (mg *OrganizationCustomRole) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this OrganizationCustomRole.
-func (mg *OrganizationCustomRole) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *OrganizationCustomRole) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this OrganizationCustomRole.
-func (mg *OrganizationCustomRole) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *OrganizationCustomRole) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this OrganizationCustomRole.
-func (mg *OrganizationCustomRole) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *OrganizationCustomRole) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this OrganizationRoleAssignment.
-func (mg *OrganizationRoleAssignment) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *OrganizationRoleAssignment) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this OrganizationRoleAssignment.
-func (mg *OrganizationRoleAssignment) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *OrganizationRoleAssignment) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this OrganizationRoleAssignment.
-func (mg *OrganizationRoleAssignment) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *OrganizationRoleAssignment) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this OrganizationRoleAssignment.
-func (mg *OrganizationRoleAssignment) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *OrganizationRoleAssignment) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this OrganizationRoleAssignment.
-func (mg *OrganizationRoleAssignment) SetConditions(c ...xpv1.Condition) {
+func (mg *OrganizationRoleAssignment) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this OrganizationRoleAssignment.
-func (mg *OrganizationRoleAssignment) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *OrganizationRoleAssignment) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this OrganizationRoleAssignment.
-func (mg *OrganizationRoleAssignment) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *OrganizationRoleAssignment) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this OrganizationRoleAssignment.
-func (mg *OrganizationRoleAssignment) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *OrganizationRoleAssignment) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectCustomRole.
-func (mg *ProjectCustomRole) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectCustomRole) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this ProjectCustomRole.
-func (mg *ProjectCustomRole) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectCustomRole) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectCustomRole.
-func (mg *ProjectCustomRole) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *ProjectCustomRole) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectCustomRole.
-func (mg *ProjectCustomRole) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *ProjectCustomRole) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectCustomRole.
-func (mg *ProjectCustomRole) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectCustomRole) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this ProjectCustomRole.
-func (mg *ProjectCustomRole) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectCustomRole) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectCustomRole.
-func (mg *ProjectCustomRole) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *ProjectCustomRole) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectCustomRole.
-func (mg *ProjectCustomRole) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *ProjectCustomRole) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ProjectRoleAssignment.
-func (mg *ProjectRoleAssignment) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ProjectRoleAssignment) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this ProjectRoleAssignment.
-func (mg *ProjectRoleAssignment) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ProjectRoleAssignment) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ProjectRoleAssignment.
-func (mg *ProjectRoleAssignment) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *ProjectRoleAssignment) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ProjectRoleAssignment.
-func (mg *ProjectRoleAssignment) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *ProjectRoleAssignment) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ProjectRoleAssignment.
-func (mg *ProjectRoleAssignment) SetConditions(c ...xpv1.Condition) {
+func (mg *ProjectRoleAssignment) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this ProjectRoleAssignment.
-func (mg *ProjectRoleAssignment) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ProjectRoleAssignment) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ProjectRoleAssignment.
-func (mg *ProjectRoleAssignment) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *ProjectRoleAssignment) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ProjectRoleAssignment.
-func (mg *ProjectRoleAssignment) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *ProjectRoleAssignment) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ServiceAccountRoleAssignment.
-func (mg *ServiceAccountRoleAssignment) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ServiceAccountRoleAssignment) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this ServiceAccountRoleAssignment.
-func (mg *ServiceAccountRoleAssignment) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ServiceAccountRoleAssignment) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ServiceAccountRoleAssignment.
-func (mg *ServiceAccountRoleAssignment) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *ServiceAccountRoleAssignment) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ServiceAccountRoleAssignment.
-func (mg *ServiceAccountRoleAssignment) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *ServiceAccountRoleAssignment) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ServiceAccountRoleAssignment.
-func (mg *ServiceAccountRoleAssignment) SetConditions(c ...xpv1.Condition) {
+func (mg *ServiceAccountRoleAssignment) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this ServiceAccountRoleAssignment.
-func (mg *ServiceAccountRoleAssignment) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ServiceAccountRoleAssignment) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ServiceAccountRoleAssignment.
-func (mg *ServiceAccountRoleAssignment) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *ServiceAccountRoleAssignment) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ServiceAccountRoleAssignment.
-func (mg *ServiceAccountRoleAssignment) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *ServiceAccountRoleAssignment) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }

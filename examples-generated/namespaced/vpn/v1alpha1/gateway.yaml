@@ -1,4 +1,4 @@
-apiVersion: vpn.stackit.m.kubee.dev/v1alpha1
+apiVersion: vpn.stackit.m.crossplane.io/v1alpha1
 kind: Gateway
 metadata:
   annotations:

@@ -1,4 +1,4 @@
-apiVersion: iaas.stackit.m.kubee.dev/v1alpha1
+apiVersion: iaas.stackit.m.crossplane.io/v1alpha1
 kind: NetworkInterface
 metadata:
   annotations:

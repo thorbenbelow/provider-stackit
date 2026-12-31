@@ -10,19 +10,18 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type TelemetryLinkInitParameters struct {
 
 	// only argument access_token_wo should be preferred.
 	// The access token of the Telemetry Router instance. Write-only argument `access_token_wo` should be preferred.
-	AccessTokenSecretRef *v1.LocalSecretKeySelector `json:"accessTokenSecretRef,omitempty" tf:"-"`
+	AccessTokenSecretRef *v2.LocalSecretKeySelector `json:"accessTokenSecretRef,omitempty" tf:"-"`
 
 	// only) The access token of the Telemetry Router instance. Write-only - never stored in state and never returned by the API. To rotate the token, update this value AND increment access_token_wo_version. Changing this field alone will NOT trigger an update.
 	// The access token of the Telemetry Router instance. Write-only - never stored in state and never returned by the API. To rotate the token, update this value AND increment `access_token_wo_version`. Changing this field alone will NOT trigger an update.
-	AccessTokenWoSecretRef *v1.LocalSecretKeySelector `json:"accessTokenWoSecretRef,omitempty" tf:"-"`
+	AccessTokenWoSecretRef *v2.LocalSecretKeySelector `json:"accessTokenWoSecretRef,omitempty" tf:"-"`
 
 	// managed rotation counter for access_token_wo. Must be incremented every time access_token_wo is changed.
 	// User-managed rotation counter for `access_token_wo`. Must be incremented every time `access_token_wo` is changed.
@@ -39,6 +38,11 @@ type TelemetryLinkInitParameters struct {
 	// (Boolean) Whether the Telemetry Link is enabled or not.
 	// Whether the Telemetry Link is enabled or not.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (Map of String) Resource labels as described in the STACKIT documentation.
+	// Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+	// +mapType=granular
+	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
 
 	// (String) STACKIT region name the resource is located in. If not defined, the provider region is used.
 	// STACKIT region name the resource is located in. If not defined, the provider region is used.
@@ -60,11 +64,11 @@ type TelemetryLinkInitParameters struct {
 
 	// Reference to a Instance in telemetryrouter to populate telemetryRouterId.
 	// +kubebuilder:validation:Optional
-	TelemetryRouterIDRef *v1.NamespacedReference `json:"telemetryRouterIdRef,omitempty" tf:"-"`
+	TelemetryRouterIDRef *v2.NamespacedReference `json:"telemetryRouterIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in telemetryrouter to populate telemetryRouterId.
 	// +kubebuilder:validation:Optional
-	TelemetryRouterIDSelector *v1.NamespacedSelector `json:"telemetryRouterIdSelector,omitempty" tf:"-"`
+	TelemetryRouterIDSelector *v2.NamespacedSelector `json:"telemetryRouterIdSelector,omitempty" tf:"-"`
 }
 
 type TelemetryLinkObservation struct {
@@ -92,6 +96,11 @@ type TelemetryLinkObservation struct {
 	// It is structured as "resource_type, resource_id,region".
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
+	// (Map of String) Resource labels as described in the STACKIT documentation.
+	// Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+	// +mapType=granular
+	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
+
 	// (String) STACKIT region name the resource is located in. If not defined, the provider region is used.
 	// STACKIT region name the resource is located in. If not defined, the provider region is used.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
@@ -118,12 +127,12 @@ type TelemetryLinkParameters struct {
 	// only argument access_token_wo should be preferred.
 	// The access token of the Telemetry Router instance. Write-only argument `access_token_wo` should be preferred.
 	// +kubebuilder:validation:Optional
-	AccessTokenSecretRef *v1.LocalSecretKeySelector `json:"accessTokenSecretRef,omitempty" tf:"-"`
+	AccessTokenSecretRef *v2.LocalSecretKeySelector `json:"accessTokenSecretRef,omitempty" tf:"-"`
 
 	// only) The access token of the Telemetry Router instance. Write-only - never stored in state and never returned by the API. To rotate the token, update this value AND increment access_token_wo_version. Changing this field alone will NOT trigger an update.
 	// The access token of the Telemetry Router instance. Write-only - never stored in state and never returned by the API. To rotate the token, update this value AND increment `access_token_wo_version`. Changing this field alone will NOT trigger an update.
 	// +kubebuilder:validation:Optional
-	AccessTokenWoSecretRef *v1.LocalSecretKeySelector `json:"accessTokenWoSecretRef,omitempty" tf:"-"`
+	AccessTokenWoSecretRef *v2.LocalSecretKeySelector `json:"accessTokenWoSecretRef,omitempty" tf:"-"`
 
 	// managed rotation counter for access_token_wo. Must be incremented every time access_token_wo is changed.
 	// User-managed rotation counter for `access_token_wo`. Must be incremented every time `access_token_wo` is changed.
@@ -144,6 +153,12 @@ type TelemetryLinkParameters struct {
 	// Whether the Telemetry Link is enabled or not.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (Map of String) Resource labels as described in the STACKIT documentation.
+	// Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+	// +kubebuilder:validation:Optional
+	// +mapType=granular
+	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
 
 	// (String) STACKIT region name the resource is located in. If not defined, the provider region is used.
 	// STACKIT region name the resource is located in. If not defined, the provider region is used.
@@ -169,11 +184,11 @@ type TelemetryLinkParameters struct {
 
 	// Reference to a Instance in telemetryrouter to populate telemetryRouterId.
 	// +kubebuilder:validation:Optional
-	TelemetryRouterIDRef *v1.NamespacedReference `json:"telemetryRouterIdRef,omitempty" tf:"-"`
+	TelemetryRouterIDRef *v2.NamespacedReference `json:"telemetryRouterIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in telemetryrouter to populate telemetryRouterId.
 	// +kubebuilder:validation:Optional
-	TelemetryRouterIDSelector *v1.NamespacedSelector `json:"telemetryRouterIdSelector,omitempty" tf:"-"`
+	TelemetryRouterIDSelector *v2.NamespacedSelector `json:"telemetryRouterIdSelector,omitempty" tf:"-"`
 }
 
 // TelemetryLinkSpec defines the desired state of TelemetryLink
@@ -195,8 +210,8 @@ type TelemetryLinkSpec struct {
 
 // TelemetryLinkStatus defines the observed state of TelemetryLink.
 type TelemetryLinkStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        TelemetryLinkObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               TelemetryLinkObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

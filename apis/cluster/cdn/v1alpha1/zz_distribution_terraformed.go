@@ -21,7 +21,7 @@ func (mg *Distribution) GetTerraformResourceType() string {
 
 // GetConnectionDetailsMapping for this Distribution
 func (tr *Distribution) GetConnectionDetailsMapping() map[string]string {
-	return map[string]string{"config.backend.credentials.access_key_id": "config.backend.credentials.accessKeyIdSecretRef", "config.backend.credentials.secret_access_key": "config.backend.credentials.secretAccessKeySecretRef"}
+	return map[string]string{"config.backend.credentials.access_key_id": "config.backend.credentials.accessKeyIdSecretRef", "config.backend.credentials.secret_access_key": "config.backend.credentials.secretAccessKeySecretRef", "config.log_sink.credentials.password": "config.logSink.credentials.passwordSecretRef", "config.log_sink.credentials.password_wo": "config.logSink.credentials.passwordWoSecretRef", "config.log_sink.credentials.token": "config.logSink.credentials.tokenSecretRef", "config.log_sink.credentials.token_wo": "config.logSink.credentials.tokenWoSecretRef", "config.log_sink.credentials.username": "config.logSink.credentials.usernameSecretRef"}
 }
 
 // GetObservation of this Distribution

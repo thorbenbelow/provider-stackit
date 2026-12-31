@@ -1,4 +1,4 @@
-apiVersion: telemetryrouter.stackit.kubee.dev/v1alpha1
+apiVersion: telemetryrouter.stackit.crossplane.io/v1alpha1
 kind: TelemetryLink
 metadata:
   annotations:
@@ -14,6 +14,8 @@ spec:
       namespace: upbound-system
     accessTokenWoVersion: 1
     displayName: telemetrylink-example
+    labels:
+      key: value
     region: eu01
     resourceId: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
     resourceType: project

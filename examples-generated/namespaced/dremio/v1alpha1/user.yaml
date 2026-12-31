@@ -1,4 +1,4 @@
-apiVersion: dremio.stackit.m.kubee.dev/v1alpha1
+apiVersion: dremio.stackit.m.crossplane.io/v1alpha1
 kind: User
 metadata:
   annotations:

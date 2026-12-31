@@ -1,4 +1,4 @@
-apiVersion: intake.stackit.kubee.dev/v1alpha1
+apiVersion: intake.stackit.crossplane.io/v1alpha1
 kind: Runner
 metadata:
   annotations:

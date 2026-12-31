@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type BackendInitParameters struct {
@@ -113,6 +113,54 @@ type BackendParameters struct {
 	Type *string `json:"type" tf:"type,omitempty"`
 }
 
+type CacheConfigInitParameters struct {
+
+	// (List of String) HTTP request header names whose values participate in the cache key. Each entry multiplies the number of cache variants by the number of distinct values observed for that header.
+	// HTTP request header names whose values participate in the cache key. Each entry multiplies the number of cache variants by the number of distinct values observed for that header.
+	CacheKeyHeaders []*string `json:"cacheKeyHeaders,omitempty" tf:"cache_key_headers,omitempty"`
+
+	// string combination produces its own cache entry; if non-empty, only the listed parameters influence the cache key.
+	// When true, the CDN varies its cache by the request query string. If query_string_vary_parameters is empty, every unique query-string combination produces its own cache entry; if non-empty, only the listed parameters influence the cache key.
+	QueryStringVaryEnabled *bool `json:"queryStringVaryEnabled,omitempty" tf:"query_string_vary_enabled,omitempty"`
+
+	// string parameter names that participate in the cache key when query_string_vary_enabled is true. Ignored while query_string_vary_enabled is false, but still stored so it can be re-activated without losing the list.
+	// Allowlist of query-string parameter names that participate in the cache key when query_string_vary_enabled is true. Ignored while query_string_vary_enabled is false, but still stored so it can be re-activated without losing the list.
+	QueryStringVaryParameters []*string `json:"queryStringVaryParameters,omitempty" tf:"query_string_vary_parameters,omitempty"`
+}
+
+type CacheConfigObservation struct {
+
+	// (List of String) HTTP request header names whose values participate in the cache key. Each entry multiplies the number of cache variants by the number of distinct values observed for that header.
+	// HTTP request header names whose values participate in the cache key. Each entry multiplies the number of cache variants by the number of distinct values observed for that header.
+	CacheKeyHeaders []*string `json:"cacheKeyHeaders,omitempty" tf:"cache_key_headers,omitempty"`
+
+	// string combination produces its own cache entry; if non-empty, only the listed parameters influence the cache key.
+	// When true, the CDN varies its cache by the request query string. If query_string_vary_parameters is empty, every unique query-string combination produces its own cache entry; if non-empty, only the listed parameters influence the cache key.
+	QueryStringVaryEnabled *bool `json:"queryStringVaryEnabled,omitempty" tf:"query_string_vary_enabled,omitempty"`
+
+	// string parameter names that participate in the cache key when query_string_vary_enabled is true. Ignored while query_string_vary_enabled is false, but still stored so it can be re-activated without losing the list.
+	// Allowlist of query-string parameter names that participate in the cache key when query_string_vary_enabled is true. Ignored while query_string_vary_enabled is false, but still stored so it can be re-activated without losing the list.
+	QueryStringVaryParameters []*string `json:"queryStringVaryParameters,omitempty" tf:"query_string_vary_parameters,omitempty"`
+}
+
+type CacheConfigParameters struct {
+
+	// (List of String) HTTP request header names whose values participate in the cache key. Each entry multiplies the number of cache variants by the number of distinct values observed for that header.
+	// HTTP request header names whose values participate in the cache key. Each entry multiplies the number of cache variants by the number of distinct values observed for that header.
+	// +kubebuilder:validation:Optional
+	CacheKeyHeaders []*string `json:"cacheKeyHeaders,omitempty" tf:"cache_key_headers,omitempty"`
+
+	// string combination produces its own cache entry; if non-empty, only the listed parameters influence the cache key.
+	// When true, the CDN varies its cache by the request query string. If query_string_vary_parameters is empty, every unique query-string combination produces its own cache entry; if non-empty, only the listed parameters influence the cache key.
+	// +kubebuilder:validation:Optional
+	QueryStringVaryEnabled *bool `json:"queryStringVaryEnabled,omitempty" tf:"query_string_vary_enabled,omitempty"`
+
+	// string parameter names that participate in the cache key when query_string_vary_enabled is true. Ignored while query_string_vary_enabled is false, but still stored so it can be re-activated without losing the list.
+	// Allowlist of query-string parameter names that participate in the cache key when query_string_vary_enabled is true. Ignored while query_string_vary_enabled is false, but still stored so it can be re-activated without losing the list.
+	// +kubebuilder:validation:Optional
+	QueryStringVaryParameters []*string `json:"queryStringVaryParameters,omitempty" tf:"query_string_vary_parameters,omitempty"`
+}
+
 type ConfigInitParameters struct {
 
 	// (Attributes) The configured backend for the distribution (see below for nested schema)
@@ -126,6 +174,9 @@ type ConfigInitParameters struct {
 	// Restricts access to your content by specifying a list of blocked IPv4 addresses. This feature enhances security and privacy by preventing these addresses from accessing your distribution. Note: once a value is set, removing the attribute from your configuration will retain the last known value in state; to clear it explicitly, set it to an empty list.
 	BlockedIps []*string `json:"blockedIps,omitempty" tf:"blocked_ips,omitempty"`
 
+	// string vary produces one cache entry per unique query-string combination (unbounded when query_string_vary_parameters is empty). Each entry in cache_key_headers multiplies the number of cache variants by the number of distinct values observed for that header. Use these settings sparingly. (see below for nested schema)
+	CacheConfig *CacheConfigInitParameters `json:"cacheConfig,omitempty" tf:"cache_config,omitempty"`
+
 	// Control' header is not presented in the origin's response. We use ISO8601 duration format for cache duration (e.g. P1DT2H30M). Note: once a value is set, removing the attribute from your configuration will retain the last known value in state.
 	// Sets the default cache duration for the distribution. The default cache duration is applied when a 'Cache-Control' header is not presented in the origin's response. We use ISO8601 duration format for cache duration (e.g. P1DT2H30M). Note: once a value is set, removing the attribute from your configuration will retain the last known value in state.
 	DefaultCacheDuration *string `json:"defaultCacheDuration,omitempty" tf:"default_cache_duration,omitempty"`
@@ -133,6 +184,9 @@ type ConfigInitParameters struct {
 	// (Boolean) Enable this allows the 'Host' header to be passed through to the origin.
 	// Enable this allows the 'Host' header to be passed through to the origin.
 	ForwardHostHeader *bool `json:"forwardHostHeader,omitempty" tf:"forward_host_header,omitempty"`
+
+	// (see below for nested schema)
+	LogSink *LogSinkInitParameters `json:"logSink,omitempty" tf:"log_sink,omitempty"`
 
 	// (Number) Sets the monthly limit of bandwidth in bytes that the pullzone is allowed to use. Note: once a value is set, removing the attribute from your configuration will retain the last known value in state.
 	// Sets the monthly limit of bandwidth in bytes that the pullzone is allowed to use. Note: once a value is set, removing the attribute from your configuration will retain the last known value in state.
@@ -172,6 +226,9 @@ type ConfigObservation struct {
 	// Restricts access to your content by specifying a list of blocked IPv4 addresses. This feature enhances security and privacy by preventing these addresses from accessing your distribution. Note: once a value is set, removing the attribute from your configuration will retain the last known value in state; to clear it explicitly, set it to an empty list.
 	BlockedIps []*string `json:"blockedIps,omitempty" tf:"blocked_ips,omitempty"`
 
+	// string vary produces one cache entry per unique query-string combination (unbounded when query_string_vary_parameters is empty). Each entry in cache_key_headers multiplies the number of cache variants by the number of distinct values observed for that header. Use these settings sparingly. (see below for nested schema)
+	CacheConfig *CacheConfigObservation `json:"cacheConfig,omitempty" tf:"cache_config,omitempty"`
+
 	// Control' header is not presented in the origin's response. We use ISO8601 duration format for cache duration (e.g. P1DT2H30M). Note: once a value is set, removing the attribute from your configuration will retain the last known value in state.
 	// Sets the default cache duration for the distribution. The default cache duration is applied when a 'Cache-Control' header is not presented in the origin's response. We use ISO8601 duration format for cache duration (e.g. P1DT2H30M). Note: once a value is set, removing the attribute from your configuration will retain the last known value in state.
 	DefaultCacheDuration *string `json:"defaultCacheDuration,omitempty" tf:"default_cache_duration,omitempty"`
@@ -179,6 +236,9 @@ type ConfigObservation struct {
 	// (Boolean) Enable this allows the 'Host' header to be passed through to the origin.
 	// Enable this allows the 'Host' header to be passed through to the origin.
 	ForwardHostHeader *bool `json:"forwardHostHeader,omitempty" tf:"forward_host_header,omitempty"`
+
+	// (see below for nested schema)
+	LogSink *LogSinkObservation `json:"logSink,omitempty" tf:"log_sink,omitempty"`
 
 	// (Number) Sets the monthly limit of bandwidth in bytes that the pullzone is allowed to use. Note: once a value is set, removing the attribute from your configuration will retain the last known value in state.
 	// Sets the monthly limit of bandwidth in bytes that the pullzone is allowed to use. Note: once a value is set, removing the attribute from your configuration will retain the last known value in state.
@@ -221,6 +281,10 @@ type ConfigParameters struct {
 	// +kubebuilder:validation:Optional
 	BlockedIps []*string `json:"blockedIps,omitempty" tf:"blocked_ips,omitempty"`
 
+	// string vary produces one cache entry per unique query-string combination (unbounded when query_string_vary_parameters is empty). Each entry in cache_key_headers multiplies the number of cache variants by the number of distinct values observed for that header. Use these settings sparingly. (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	CacheConfig *CacheConfigParameters `json:"cacheConfig,omitempty" tf:"cache_config,omitempty"`
+
 	// Control' header is not presented in the origin's response. We use ISO8601 duration format for cache duration (e.g. P1DT2H30M). Note: once a value is set, removing the attribute from your configuration will retain the last known value in state.
 	// Sets the default cache duration for the distribution. The default cache duration is applied when a 'Cache-Control' header is not presented in the origin's response. We use ISO8601 duration format for cache duration (e.g. P1DT2H30M). Note: once a value is set, removing the attribute from your configuration will retain the last known value in state.
 	// +kubebuilder:validation:Optional
@@ -230,6 +294,10 @@ type ConfigParameters struct {
 	// Enable this allows the 'Host' header to be passed through to the origin.
 	// +kubebuilder:validation:Optional
 	ForwardHostHeader *bool `json:"forwardHostHeader,omitempty" tf:"forward_host_header,omitempty"`
+
+	// (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	LogSink *LogSinkParameters `json:"logSink,omitempty" tf:"log_sink,omitempty"`
 
 	// (Number) Sets the monthly limit of bandwidth in bytes that the pullzone is allowed to use. Note: once a value is set, removing the attribute from your configuration will retain the last known value in state.
 	// Sets the monthly limit of bandwidth in bytes that the pullzone is allowed to use. Note: once a value is set, removing the attribute from your configuration will retain the last known value in state.
@@ -267,11 +335,11 @@ type CredentialsInitParameters struct {
 
 	// (String, Sensitive) The access key for the bucket. Required if type is 'bucket'.
 	// The access key for the bucket. Required if type is 'bucket'.
-	AccessKeyIDSecretRef v1.SecretKeySelector `json:"accessKeyIdSecretRef" tf:"-"`
+	AccessKeyIDSecretRef v2.SecretKeySelector `json:"accessKeyIdSecretRef" tf:"-"`
 
 	// (String, Sensitive) The access key for the bucket. Required if type is 'bucket'.
 	// The access key for the bucket. Required if type is 'bucket'.
-	SecretAccessKeySecretRef v1.SecretKeySelector `json:"secretAccessKeySecretRef" tf:"-"`
+	SecretAccessKeySecretRef v2.SecretKeySelector `json:"secretAccessKeySecretRef" tf:"-"`
 }
 
 type CredentialsObservation struct {
@@ -282,12 +350,12 @@ type CredentialsParameters struct {
 	// (String, Sensitive) The access key for the bucket. Required if type is 'bucket'.
 	// The access key for the bucket. Required if type is 'bucket'.
 	// +kubebuilder:validation:Optional
-	AccessKeyIDSecretRef v1.SecretKeySelector `json:"accessKeyIdSecretRef" tf:"-"`
+	AccessKeyIDSecretRef v2.SecretKeySelector `json:"accessKeyIdSecretRef" tf:"-"`
 
 	// (String, Sensitive) The access key for the bucket. Required if type is 'bucket'.
 	// The access key for the bucket. Required if type is 'bucket'.
 	// +kubebuilder:validation:Optional
-	SecretAccessKeySecretRef v1.SecretKeySelector `json:"secretAccessKeySecretRef" tf:"-"`
+	SecretAccessKeySecretRef v2.SecretKeySelector `json:"secretAccessKeySecretRef" tf:"-"`
 }
 
 type DistributionInitParameters struct {
@@ -303,11 +371,11 @@ type DistributionInitParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 }
 
 type DistributionObservation struct {
@@ -361,11 +429,11 @@ type DistributionParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 }
 
 type DomainsInitParameters struct {
@@ -391,6 +459,144 @@ type DomainsObservation struct {
 }
 
 type DomainsParameters struct {
+}
+
+type LogSinkCredentialsInitParameters struct {
+
+	// only argument password_wo should be preferred.
+	// The password corresponding to `username`. Required for Loki and for OTLP when `credentials.type` is `basic`. Write-only argument `password_wo` should be preferred.
+	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+
+	// only) Write-only password for log sink authentication. Never stored in state and never returned by the API. To rotate the password, update this value AND increment password_wo_version. Changing this field alone will NOT trigger an update.
+	// Write-only password for log sink authentication. Never stored in state and never returned by the API. To rotate the password, update this value AND increment `password_wo_version`. Changing this field alone will NOT trigger an update.
+	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
+
+	// managed rotation counter for password_wo. Must be incremented every time password_wo is changed. Note: because the API treats credentials atomically (username + password together for Loki/OTLP basic), the password is also automatically re-sent when username, log_sink.type, or credentials.type changes, even without a version bump.
+	// User-managed rotation counter for `password_wo`. Must be incremented every time `password_wo` is changed. Note: because the API treats credentials atomically (username + password together for Loki/OTLP basic), the password is also automatically re-sent when `username`, `log_sink.type`, or `credentials.type` changes, even without a version bump.
+	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
+
+	// only argument token_wo should be preferred.
+	// The bearer token used to authenticate. Required for OTLP when `credentials.type` is `bearer`. Write-only argument `token_wo` should be preferred.
+	TokenSecretRef *v2.SecretKeySelector `json:"tokenSecretRef,omitempty" tf:"-"`
+
+	// only) Write-only bearer token for OTLP log sink authentication. Never stored in state and never returned by the API. To rotate the token, update this value AND increment token_wo_version. Changing this field alone will NOT trigger an update.
+	// Write-only bearer token for OTLP log sink authentication. Never stored in state and never returned by the API. To rotate the token, update this value AND increment `token_wo_version`. Changing this field alone will NOT trigger an update.
+	TokenWoSecretRef *v2.SecretKeySelector `json:"tokenWoSecretRef,omitempty" tf:"-"`
+
+	// managed rotation counter for token_wo. Must be incremented every time token_wo is changed. Note: the token is also automatically re-sent when log_sink.type or credentials.type changes, even without a version bump.
+	// User-managed rotation counter for `token_wo`. Must be incremented every time `token_wo` is changed. Note: the token is also automatically re-sent when `log_sink.type` or `credentials.type` changes, even without a version bump.
+	TokenWoVersion *float64 `json:"tokenWoVersion,omitempty" tf:"token_wo_version,omitempty"`
+
+	// (String) The configured backend type. Possible values are: http, bucket.
+	// The authentication type when using an OTLP log sink. Leave unset for Loki.Possible values are: `basic`, `bearer`.
+	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+
+	// (String, Sensitive) The username used to authenticate. Required for Loki and for OTLP when credentials.type is basic.
+	// The username used to authenticate. Required for Loki and for OTLP when `credentials.type` is `basic`.
+	UsernameSecretRef *v2.SecretKeySelector `json:"usernameSecretRef,omitempty" tf:"-"`
+}
+
+type LogSinkCredentialsObservation struct {
+
+	// managed rotation counter for password_wo. Must be incremented every time password_wo is changed. Note: because the API treats credentials atomically (username + password together for Loki/OTLP basic), the password is also automatically re-sent when username, log_sink.type, or credentials.type changes, even without a version bump.
+	// User-managed rotation counter for `password_wo`. Must be incremented every time `password_wo` is changed. Note: because the API treats credentials atomically (username + password together for Loki/OTLP basic), the password is also automatically re-sent when `username`, `log_sink.type`, or `credentials.type` changes, even without a version bump.
+	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
+
+	// managed rotation counter for token_wo. Must be incremented every time token_wo is changed. Note: the token is also automatically re-sent when log_sink.type or credentials.type changes, even without a version bump.
+	// User-managed rotation counter for `token_wo`. Must be incremented every time `token_wo` is changed. Note: the token is also automatically re-sent when `log_sink.type` or `credentials.type` changes, even without a version bump.
+	TokenWoVersion *float64 `json:"tokenWoVersion,omitempty" tf:"token_wo_version,omitempty"`
+
+	// (String) The configured backend type. Possible values are: http, bucket.
+	// The authentication type when using an OTLP log sink. Leave unset for Loki.Possible values are: `basic`, `bearer`.
+	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+}
+
+type LogSinkCredentialsParameters struct {
+
+	// only argument password_wo should be preferred.
+	// The password corresponding to `username`. Required for Loki and for OTLP when `credentials.type` is `basic`. Write-only argument `password_wo` should be preferred.
+	// +kubebuilder:validation:Optional
+	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+
+	// only) Write-only password for log sink authentication. Never stored in state and never returned by the API. To rotate the password, update this value AND increment password_wo_version. Changing this field alone will NOT trigger an update.
+	// Write-only password for log sink authentication. Never stored in state and never returned by the API. To rotate the password, update this value AND increment `password_wo_version`. Changing this field alone will NOT trigger an update.
+	// +kubebuilder:validation:Optional
+	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
+
+	// managed rotation counter for password_wo. Must be incremented every time password_wo is changed. Note: because the API treats credentials atomically (username + password together for Loki/OTLP basic), the password is also automatically re-sent when username, log_sink.type, or credentials.type changes, even without a version bump.
+	// User-managed rotation counter for `password_wo`. Must be incremented every time `password_wo` is changed. Note: because the API treats credentials atomically (username + password together for Loki/OTLP basic), the password is also automatically re-sent when `username`, `log_sink.type`, or `credentials.type` changes, even without a version bump.
+	// +kubebuilder:validation:Optional
+	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
+
+	// only argument token_wo should be preferred.
+	// The bearer token used to authenticate. Required for OTLP when `credentials.type` is `bearer`. Write-only argument `token_wo` should be preferred.
+	// +kubebuilder:validation:Optional
+	TokenSecretRef *v2.SecretKeySelector `json:"tokenSecretRef,omitempty" tf:"-"`
+
+	// only) Write-only bearer token for OTLP log sink authentication. Never stored in state and never returned by the API. To rotate the token, update this value AND increment token_wo_version. Changing this field alone will NOT trigger an update.
+	// Write-only bearer token for OTLP log sink authentication. Never stored in state and never returned by the API. To rotate the token, update this value AND increment `token_wo_version`. Changing this field alone will NOT trigger an update.
+	// +kubebuilder:validation:Optional
+	TokenWoSecretRef *v2.SecretKeySelector `json:"tokenWoSecretRef,omitempty" tf:"-"`
+
+	// managed rotation counter for token_wo. Must be incremented every time token_wo is changed. Note: the token is also automatically re-sent when log_sink.type or credentials.type changes, even without a version bump.
+	// User-managed rotation counter for `token_wo`. Must be incremented every time `token_wo` is changed. Note: the token is also automatically re-sent when `log_sink.type` or `credentials.type` changes, even without a version bump.
+	// +kubebuilder:validation:Optional
+	TokenWoVersion *float64 `json:"tokenWoVersion,omitempty" tf:"token_wo_version,omitempty"`
+
+	// (String) The configured backend type. Possible values are: http, bucket.
+	// The authentication type when using an OTLP log sink. Leave unset for Loki.Possible values are: `basic`, `bearer`.
+	// +kubebuilder:validation:Optional
+	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+
+	// (String, Sensitive) The username used to authenticate. Required for Loki and for OTLP when credentials.type is basic.
+	// The username used to authenticate. Required for Loki and for OTLP when `credentials.type` is `basic`.
+	// +kubebuilder:validation:Optional
+	UsernameSecretRef *v2.SecretKeySelector `json:"usernameSecretRef,omitempty" tf:"-"`
+}
+
+type LogSinkInitParameters struct {
+
+	// (Attributes) The credentials for the bucket. Required if type is 'bucket'. (see below for nested schema)
+	Credentials *LogSinkCredentialsInitParameters `json:"credentials,omitempty" tf:"credentials,omitempty"`
+
+	// (String) The fully qualified URL where the CDN should push access logs (for example, https://loki.example.com/loki/api/v1/push for Loki or https://otlp.example.com/otlp/v1/logs for OTLP).
+	// The fully qualified URL where the CDN should push access logs (for example, `https://loki.example.com/loki/api/v1/push` for Loki or `https://otlp.example.com/otlp/v1/logs` for OTLP).
+	PushURL *string `json:"pushUrl,omitempty" tf:"push_url,omitempty"`
+
+	// (String) The configured backend type. Possible values are: http, bucket.
+	// The log sink protocolPossible values are: `loki`, `otlp`.
+	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+}
+
+type LogSinkObservation struct {
+
+	// (Attributes) The credentials for the bucket. Required if type is 'bucket'. (see below for nested schema)
+	Credentials *LogSinkCredentialsObservation `json:"credentials,omitempty" tf:"credentials,omitempty"`
+
+	// (String) The fully qualified URL where the CDN should push access logs (for example, https://loki.example.com/loki/api/v1/push for Loki or https://otlp.example.com/otlp/v1/logs for OTLP).
+	// The fully qualified URL where the CDN should push access logs (for example, `https://loki.example.com/loki/api/v1/push` for Loki or `https://otlp.example.com/otlp/v1/logs` for OTLP).
+	PushURL *string `json:"pushUrl,omitempty" tf:"push_url,omitempty"`
+
+	// (String) The configured backend type. Possible values are: http, bucket.
+	// The log sink protocolPossible values are: `loki`, `otlp`.
+	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+}
+
+type LogSinkParameters struct {
+
+	// (Attributes) The credentials for the bucket. Required if type is 'bucket'. (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	Credentials *LogSinkCredentialsParameters `json:"credentials" tf:"credentials,omitempty"`
+
+	// (String) The fully qualified URL where the CDN should push access logs (for example, https://loki.example.com/loki/api/v1/push for Loki or https://otlp.example.com/otlp/v1/logs for OTLP).
+	// The fully qualified URL where the CDN should push access logs (for example, `https://loki.example.com/loki/api/v1/push` for Loki or `https://otlp.example.com/otlp/v1/logs` for OTLP).
+	// +kubebuilder:validation:Optional
+	PushURL *string `json:"pushUrl" tf:"push_url,omitempty"`
+
+	// (String) The configured backend type. Possible values are: http, bucket.
+	// The log sink protocolPossible values are: `loki`, `otlp`.
+	// +kubebuilder:validation:Optional
+	Type *string `json:"type" tf:"type,omitempty"`
 }
 
 type MatchersInitParameters struct {
@@ -827,8 +1033,8 @@ type WafParameters struct {
 
 // DistributionSpec defines the desired state of Distribution
 type DistributionSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     DistributionParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   DistributionParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -844,8 +1050,8 @@ type DistributionSpec struct {
 
 // DistributionStatus defines the observed state of Distribution.
 type DistributionStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        DistributionObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               DistributionObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

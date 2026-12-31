@@ -1,0 +1,14 @@
+apiVersion: containerregistry.stackit.crossplane.io/v1alpha1
+kind: Artifactory
+metadata:
+  annotations:
+    meta.upbound.io/example-id: containerregistry/v1alpha1/artifactory
+  labels:
+    testing.upbound.io/example-name: this
+  name: this
+spec:
+  forProvider:
+    name: ${local.name}
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example

@@ -1,4 +1,4 @@
-apiVersion: scf.stackit.m.kubee.dev/v1alpha1
+apiVersion: scf.stackit.m.crossplane.io/v1alpha1
 kind: Organization
 metadata:
   annotations:

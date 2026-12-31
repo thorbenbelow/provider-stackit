@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AlertConfigInitParameters struct {
@@ -60,7 +60,7 @@ type EmailConfigsInitParameters struct {
 
 	// (String, Sensitive) SMTP authentication password.
 	// SMTP authentication password.
-	AuthPasswordSecretRef *v1.SecretKeySelector `json:"authPasswordSecretRef,omitempty" tf:"-"`
+	AuthPasswordSecretRef *v2.SecretKeySelector `json:"authPasswordSecretRef,omitempty" tf:"-"`
 
 	// (String) SMTP authentication username.
 	// SMTP authentication username.
@@ -120,7 +120,7 @@ type EmailConfigsParameters struct {
 	// (String, Sensitive) SMTP authentication password.
 	// SMTP authentication password.
 	// +kubebuilder:validation:Optional
-	AuthPasswordSecretRef *v1.SecretKeySelector `json:"authPasswordSecretRef,omitempty" tf:"-"`
+	AuthPasswordSecretRef *v2.SecretKeySelector `json:"authPasswordSecretRef,omitempty" tf:"-"`
 
 	// (String) SMTP authentication username.
 	// SMTP authentication username.
@@ -152,7 +152,7 @@ type GlobalInitParameters struct {
 
 	// (String, Sensitive) The API key for OpsGenie.
 	// The API key for OpsGenie.
-	OpsgenieAPIKeySecretRef *v1.SecretKeySelector `json:"opsgenieApiKeySecretRef,omitempty" tf:"-"`
+	OpsgenieAPIKeySecretRef *v2.SecretKeySelector `json:"opsgenieApiKeySecretRef,omitempty" tf:"-"`
 
 	// (String) The host to send OpsGenie API requests to. Must be a valid URL
 	// The host to send OpsGenie API requests to. Must be a valid URL
@@ -168,7 +168,7 @@ type GlobalInitParameters struct {
 
 	// (String, Sensitive) SMTP Auth using LOGIN and PLAIN.
 	// SMTP Auth using LOGIN and PLAIN.
-	SMTPAuthPasswordSecretRef *v1.SecretKeySelector `json:"smtpAuthPasswordSecretRef,omitempty" tf:"-"`
+	SMTPAuthPasswordSecretRef *v2.SecretKeySelector `json:"smtpAuthPasswordSecretRef,omitempty" tf:"-"`
 
 	// MD5, LOGIN and PLAIN. If empty, Alertmanager doesn't authenticate to the SMTP server.
 	// SMTP Auth using CRAM-MD5, LOGIN and PLAIN. If empty, Alertmanager doesn't authenticate to the SMTP server.
@@ -215,7 +215,7 @@ type GlobalParameters struct {
 	// (String, Sensitive) The API key for OpsGenie.
 	// The API key for OpsGenie.
 	// +kubebuilder:validation:Optional
-	OpsgenieAPIKeySecretRef *v1.SecretKeySelector `json:"opsgenieApiKeySecretRef,omitempty" tf:"-"`
+	OpsgenieAPIKeySecretRef *v2.SecretKeySelector `json:"opsgenieApiKeySecretRef,omitempty" tf:"-"`
 
 	// (String) The host to send OpsGenie API requests to. Must be a valid URL
 	// The host to send OpsGenie API requests to. Must be a valid URL
@@ -235,7 +235,7 @@ type GlobalParameters struct {
 	// (String, Sensitive) SMTP Auth using LOGIN and PLAIN.
 	// SMTP Auth using LOGIN and PLAIN.
 	// +kubebuilder:validation:Optional
-	SMTPAuthPasswordSecretRef *v1.SecretKeySelector `json:"smtpAuthPasswordSecretRef,omitempty" tf:"-"`
+	SMTPAuthPasswordSecretRef *v2.SecretKeySelector `json:"smtpAuthPasswordSecretRef,omitempty" tf:"-"`
 
 	// MD5, LOGIN and PLAIN. If empty, Alertmanager doesn't authenticate to the SMTP server.
 	// SMTP Auth using CRAM-MD5, LOGIN and PLAIN. If empty, Alertmanager doesn't authenticate to the SMTP server.
@@ -304,11 +304,11 @@ type InstanceInitParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (Number) Specifies for how many days the traces are kept. Default is set to 7.
 	// Specifies for how many days the traces are kept. Default is set to `7`.
@@ -505,11 +505,11 @@ type InstanceParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (Number) Specifies for how many days the traces are kept. Default is set to 7.
 	// Specifies for how many days the traces are kept. Default is set to `7`.
@@ -879,7 +879,7 @@ type WebhooksConfigsInitParameters struct {
 
 	// (String, Sensitive) The endpoint to send HTTP POST requests to. Must be a valid URL
 	// The endpoint to send HTTP POST requests to. Must be a valid URL
-	URLSecretRef *v1.SecretKeySelector `json:"urlSecretRef,omitempty" tf:"-"`
+	URLSecretRef *v2.SecretKeySelector `json:"urlSecretRef,omitempty" tf:"-"`
 }
 
 type WebhooksConfigsObservation struct {
@@ -917,13 +917,13 @@ type WebhooksConfigsParameters struct {
 	// (String, Sensitive) The endpoint to send HTTP POST requests to. Must be a valid URL
 	// The endpoint to send HTTP POST requests to. Must be a valid URL
 	// +kubebuilder:validation:Optional
-	URLSecretRef *v1.SecretKeySelector `json:"urlSecretRef,omitempty" tf:"-"`
+	URLSecretRef *v2.SecretKeySelector `json:"urlSecretRef,omitempty" tf:"-"`
 }
 
 // InstanceSpec defines the desired state of Instance
 type InstanceSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     InstanceParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   InstanceParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -939,8 +939,8 @@ type InstanceSpec struct {
 
 // InstanceStatus defines the observed state of Instance.
 type InstanceStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        InstanceObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               InstanceObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

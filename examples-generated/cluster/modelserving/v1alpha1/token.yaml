@@ -1,4 +1,4 @@
-apiVersion: modelserving.stackit.kubee.dev/v1alpha1
+apiVersion: modelserving.stackit.crossplane.io/v1alpha1
 kind: Token
 metadata:
   annotations:

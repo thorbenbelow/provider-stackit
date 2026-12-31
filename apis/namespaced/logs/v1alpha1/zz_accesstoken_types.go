@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AccessTokenInitParameters struct {
@@ -32,11 +31,16 @@ type AccessTokenInitParameters struct {
 
 	// Reference to a Instance in logs to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRef *v1.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
+	InstanceIDRef *v2.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in logs to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
+
+	// (Map of String) Resource labels as described in the STACKIT documentation.
+	// Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+	// +mapType=granular
+	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
 
 	// (Number) A lifetime period for an access token in days. If unset the token will not expire.
 	// A lifetime period for an access token in days. If unset the token will not expire.
@@ -54,11 +58,11 @@ type AccessTokenInitParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) STACKIT region name the resource is located in. If not defined, the provider region is used.
 	// STACKIT region name the resource is located in. If not defined, the provider region is used.
@@ -98,6 +102,11 @@ type AccessTokenObservation struct {
 	// (String) The Logs instance ID associated with the access token
 	// The Logs instance ID associated with the access token
 	InstanceID *string `json:"instanceId,omitempty" tf:"instance_id,omitempty"`
+
+	// (Map of String) Resource labels as described in the STACKIT documentation.
+	// Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+	// +mapType=granular
+	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
 
 	// (Number) A lifetime period for an access token in days. If unset the token will not expire.
 	// A lifetime period for an access token in days. If unset the token will not expire.
@@ -150,11 +159,17 @@ type AccessTokenParameters struct {
 
 	// Reference to a Instance in logs to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRef *v1.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
+	InstanceIDRef *v2.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in logs to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
+
+	// (Map of String) Resource labels as described in the STACKIT documentation.
+	// Resource labels as described in the [STACKIT documentation](https://docs.stackit.cloud/platform/cost-and-billing/labels/).
+	// +kubebuilder:validation:Optional
+	// +mapType=granular
+	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
 
 	// (Number) A lifetime period for an access token in days. If unset the token will not expire.
 	// A lifetime period for an access token in days. If unset the token will not expire.
@@ -175,11 +190,11 @@ type AccessTokenParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) STACKIT region name the resource is located in. If not defined, the provider region is used.
 	// STACKIT region name the resource is located in. If not defined, the provider region is used.
@@ -212,8 +227,8 @@ type AccessTokenSpec struct {
 
 // AccessTokenStatus defines the observed state of AccessToken.
 type AccessTokenStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        AccessTokenObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               AccessTokenObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

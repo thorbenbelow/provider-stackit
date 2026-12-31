@@ -1,4 +1,4 @@
-apiVersion: cdn.stackit.kubee.dev/v1alpha1
+apiVersion: cdn.stackit.crossplane.io/v1alpha1
 kind: CustomDomain
 metadata:
   annotations:

@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type IcmpParametersInitParameters struct {
@@ -150,11 +150,11 @@ type SecurityGroupRuleInitParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (Attributes) The internet protocol which the rule should match. (see below for nested schema)
 	Protocol *ProtocolInitParameters `json:"protocol,omitempty" tf:"protocol,omitempty"`
@@ -171,11 +171,11 @@ type SecurityGroupRuleInitParameters struct {
 
 	// Reference to a SecurityGroup in iaas to populate remoteSecurityGroupId.
 	// +kubebuilder:validation:Optional
-	RemoteSecurityGroupIDRef *v1.Reference `json:"remoteSecurityGroupIdRef,omitempty" tf:"-"`
+	RemoteSecurityGroupIDRef *v2.Reference `json:"remoteSecurityGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a SecurityGroup in iaas to populate remoteSecurityGroupId.
 	// +kubebuilder:validation:Optional
-	RemoteSecurityGroupIDSelector *v1.Selector `json:"remoteSecurityGroupIdSelector,omitempty" tf:"-"`
+	RemoteSecurityGroupIDSelector *v2.Selector `json:"remoteSecurityGroupIdSelector,omitempty" tf:"-"`
 
 	// (String) The security group ID.
 	// The security group ID.
@@ -185,11 +185,11 @@ type SecurityGroupRuleInitParameters struct {
 
 	// Reference to a SecurityGroup in iaas to populate securityGroupId.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIDRef *v1.Reference `json:"securityGroupIdRef,omitempty" tf:"-"`
+	SecurityGroupIDRef *v2.Reference `json:"securityGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a SecurityGroup in iaas to populate securityGroupId.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIDSelector *v1.Selector `json:"securityGroupIdSelector,omitempty" tf:"-"`
+	SecurityGroupIDSelector *v2.Selector `json:"securityGroupIdSelector,omitempty" tf:"-"`
 }
 
 type SecurityGroupRuleObservation struct {
@@ -282,11 +282,11 @@ type SecurityGroupRuleParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (Attributes) The internet protocol which the rule should match. (see below for nested schema)
 	// +kubebuilder:validation:Optional
@@ -306,11 +306,11 @@ type SecurityGroupRuleParameters struct {
 
 	// Reference to a SecurityGroup in iaas to populate remoteSecurityGroupId.
 	// +kubebuilder:validation:Optional
-	RemoteSecurityGroupIDRef *v1.Reference `json:"remoteSecurityGroupIdRef,omitempty" tf:"-"`
+	RemoteSecurityGroupIDRef *v2.Reference `json:"remoteSecurityGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a SecurityGroup in iaas to populate remoteSecurityGroupId.
 	// +kubebuilder:validation:Optional
-	RemoteSecurityGroupIDSelector *v1.Selector `json:"remoteSecurityGroupIdSelector,omitempty" tf:"-"`
+	RemoteSecurityGroupIDSelector *v2.Selector `json:"remoteSecurityGroupIdSelector,omitempty" tf:"-"`
 
 	// (String) The security group ID.
 	// The security group ID.
@@ -321,17 +321,17 @@ type SecurityGroupRuleParameters struct {
 
 	// Reference to a SecurityGroup in iaas to populate securityGroupId.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIDRef *v1.Reference `json:"securityGroupIdRef,omitempty" tf:"-"`
+	SecurityGroupIDRef *v2.Reference `json:"securityGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a SecurityGroup in iaas to populate securityGroupId.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIDSelector *v1.Selector `json:"securityGroupIdSelector,omitempty" tf:"-"`
+	SecurityGroupIDSelector *v2.Selector `json:"securityGroupIdSelector,omitempty" tf:"-"`
 }
 
 // SecurityGroupRuleSpec defines the desired state of SecurityGroupRule
 type SecurityGroupRuleSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     SecurityGroupRuleParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   SecurityGroupRuleParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -347,8 +347,8 @@ type SecurityGroupRuleSpec struct {
 
 // SecurityGroupRuleStatus defines the observed state of SecurityGroupRule.
 type SecurityGroupRuleStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        SecurityGroupRuleObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               SecurityGroupRuleObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

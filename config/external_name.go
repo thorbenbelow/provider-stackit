@@ -7,9 +7,6 @@ import (
 // ExternalNameConfigs contains all external name configurations for this
 // provider.
 var ExternalNameConfigs = map[string]config.ExternalName{
-	// Import requires using a randomly generated ID from provider: nl-2e21sda
-	"null_resource": idWithStub(),
-
 	"stackit_affinity_group":                                config.IdentifierFromProvider,
 	"stackit_alb_certificate":                               config.IdentifierFromProvider,
 	"stackit_alb_waf_configuration":                         config.IdentifierFromProvider,
@@ -25,6 +22,7 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	"stackit_authorization_service_account_role_assignment": config.IdentifierFromProvider,
 	"stackit_cdn_custom_domain":                             config.IdentifierFromProvider,
 	"stackit_cdn_distribution":                              config.IdentifierFromProvider,
+	"stackit_containerregistry_artifactory":                 config.IdentifierFromProvider,
 	"stackit_dns_record_set":                                config.IdentifierFromProvider,
 	"stackit_dns_zone":                                      config.IdentifierFromProvider,
 	"stackit_dremio_instance":                               config.IdentifierFromProvider,
@@ -101,6 +99,7 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	"stackit_service_account":                               config.IdentifierFromProvider,
 	"stackit_service_account_federated_identity_provider":   config.IdentifierFromProvider,
 	"stackit_service_account_key":                           config.IdentifierFromProvider,
+	"stackit_service_enablement":                            config.IdentifierFromProvider,
 	"stackit_sfs_export_policy":                             config.IdentifierFromProvider,
 	"stackit_sfs_project_lock":                              config.IdentifierFromProvider,
 	"stackit_sfs_resource_pool":                             config.IdentifierFromProvider,
@@ -125,15 +124,6 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	"stackit_vpc_routing_table_static_route":                config.IdentifierFromProvider,
 	"stackit_vpn_connection":                                config.IdentifierFromProvider,
 	"stackit_vpn_gateway":                                   config.IdentifierFromProvider,
-}
-
-func idWithStub() config.ExternalName {
-	e := config.IdentifierFromProvider
-	e.GetExternalNameFn = func(tfstate map[string]any) (string, error) {
-		en, _ := config.IDAsExternalName(tfstate)
-		return en, nil
-	}
-	return e
 }
 
 // ExternalNameConfigurations applies all external name configs listed in the

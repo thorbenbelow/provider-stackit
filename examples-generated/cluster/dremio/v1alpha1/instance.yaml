@@ -1,4 +1,4 @@
-apiVersion: dremio.stackit.kubee.dev/v1alpha1
+apiVersion: dremio.stackit.crossplane.io/v1alpha1
 kind: Instance
 metadata:
   annotations:
@@ -8,6 +8,8 @@ metadata:
   name: example
 spec:
   forProvider:
+    acl:
+    - 0.0.0.0/0
     authentication:
       azuread:
         authorityUrl: authority

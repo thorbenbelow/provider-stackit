@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AuthenticationInitParameters struct {
@@ -67,7 +67,7 @@ type AzureadInitParameters struct {
 
 	// (String, Sensitive) The Azure AD client secret.
 	// The Azure AD client secret.
-	ClientSecretSecretRef v1.SecretKeySelector `json:"clientSecretSecretRef" tf:"-"`
+	ClientSecretSecretRef v2.SecretKeySelector `json:"clientSecretSecretRef" tf:"-"`
 }
 
 type AzureadObservation struct {
@@ -100,7 +100,7 @@ type AzureadParameters struct {
 	// (String, Sensitive) The Azure AD client secret.
 	// The Azure AD client secret.
 	// +kubebuilder:validation:Optional
-	ClientSecretSecretRef v1.SecretKeySelector `json:"clientSecretSecretRef" tf:"-"`
+	ClientSecretSecretRef v2.SecretKeySelector `json:"clientSecretSecretRef" tf:"-"`
 }
 
 type EndpointsInitParameters struct {
@@ -126,6 +126,10 @@ type EndpointsParameters struct {
 
 type InstanceInitParameters struct {
 
+	// (List of String) The Access Control List (ACL) defining the IPv4 or IPv6 CIDR ranges allowed to connect to the Dremio instance. An empty list allows access from any address.
+	// The Access Control List (ACL) defining the IPv4 or IPv6 CIDR ranges allowed to connect to the Dremio instance. An empty list allows access from any address.
+	ACL []*string `json:"acl,omitempty" tf:"acl,omitempty"`
+
 	// (Attributes) Dremio instance authentication settings. A change here triggers a Dremio restart and will incur downtime. (see below for nested schema)
 	Authentication *AuthenticationInitParameters `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
@@ -145,11 +149,11 @@ type InstanceInitParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) The STACKIT region name the resource is located in. If not defined, the provider region is used.
 	// The STACKIT region name the resource is located in. If not defined, the provider region is used.
@@ -160,6 +164,10 @@ type InstanceInitParameters struct {
 }
 
 type InstanceObservation struct {
+
+	// (List of String) The Access Control List (ACL) defining the IPv4 or IPv6 CIDR ranges allowed to connect to the Dremio instance. An empty list allows access from any address.
+	// The Access Control List (ACL) defining the IPv4 or IPv6 CIDR ranges allowed to connect to the Dremio instance. An empty list allows access from any address.
+	ACL []*string `json:"acl,omitempty" tf:"acl,omitempty"`
 
 	// (Attributes) Dremio instance authentication settings. A change here triggers a Dremio restart and will incur downtime. (see below for nested schema)
 	Authentication *AuthenticationObservation `json:"authentication,omitempty" tf:"authentication,omitempty"`
@@ -196,6 +204,11 @@ type InstanceObservation struct {
 
 type InstanceParameters struct {
 
+	// (List of String) The Access Control List (ACL) defining the IPv4 or IPv6 CIDR ranges allowed to connect to the Dremio instance. An empty list allows access from any address.
+	// The Access Control List (ACL) defining the IPv4 or IPv6 CIDR ranges allowed to connect to the Dremio instance. An empty list allows access from any address.
+	// +kubebuilder:validation:Optional
+	ACL []*string `json:"acl,omitempty" tf:"acl,omitempty"`
+
 	// (Attributes) Dremio instance authentication settings. A change here triggers a Dremio restart and will incur downtime. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Authentication *AuthenticationParameters `json:"authentication,omitempty" tf:"authentication,omitempty"`
@@ -219,11 +232,11 @@ type InstanceParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) The STACKIT region name the resource is located in. If not defined, the provider region is used.
 	// The STACKIT region name the resource is located in. If not defined, the provider region is used.
@@ -269,7 +282,7 @@ type OauthInitParameters struct {
 
 	// (String, Sensitive) The Azure AD client secret.
 	// The client secret generated by the Identity Provider.
-	ClientSecretSecretRef v1.SecretKeySelector `json:"clientSecretSecretRef" tf:"-"`
+	ClientSecretSecretRef v2.SecretKeySelector `json:"clientSecretSecretRef" tf:"-"`
 
 	// (Attributes) Maps fields from the JWT token to fields Dremio requires. (see below for nested schema)
 	JwtClaims *JwtClaimsInitParameters `json:"jwtClaims,omitempty" tf:"jwt_claims,omitempty"`
@@ -322,7 +335,7 @@ type OauthParameters struct {
 	// (String, Sensitive) The Azure AD client secret.
 	// The client secret generated by the Identity Provider.
 	// +kubebuilder:validation:Optional
-	ClientSecretSecretRef v1.SecretKeySelector `json:"clientSecretSecretRef" tf:"-"`
+	ClientSecretSecretRef v2.SecretKeySelector `json:"clientSecretSecretRef" tf:"-"`
 
 	// (Attributes) Maps fields from the JWT token to fields Dremio requires. (see below for nested schema)
 	// +kubebuilder:validation:Optional
@@ -436,8 +449,8 @@ type TimeoutsParameters struct {
 
 // InstanceSpec defines the desired state of Instance
 type InstanceSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     InstanceParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   InstanceParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -453,15 +466,15 @@ type InstanceSpec struct {
 
 // InstanceStatus defines the observed state of Instance.
 type InstanceStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        InstanceObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               InstanceObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// Instance is the Schema for the Instances API. Manages a STACKIT Dremio instance. This service is only available when the provider is configured with default_region = "eu01". ~> This resource is part of the experimental feature dremio and is likely going to undergo significant changes or be removed in the future. Use it at your own discretion.
+// Instance is the Schema for the Instances API. Manages a STACKIT Dremio instance. ~> This resource is part of the experimental feature dremio and is likely going to undergo significant changes or be removed in the future. Use it at your own discretion.
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

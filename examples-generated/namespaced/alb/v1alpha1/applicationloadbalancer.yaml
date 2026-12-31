@@ -1,4 +1,4 @@
-apiVersion: alb.stackit.m.kubee.dev/v1alpha1
+apiVersion: alb.stackit.m.crossplane.io/v1alpha1
 kind: ApplicationLoadBalancer
 metadata:
   annotations:
@@ -85,7 +85,7 @@ spec:
 
 ---
 
-apiVersion: alb.stackit.m.kubee.dev/v1alpha1
+apiVersion: alb.stackit.m.crossplane.io/v1alpha1
 kind: Certificate
 metadata:
   annotations:
@@ -107,7 +107,7 @@ spec:
 
 ---
 
-apiVersion: iaas.stackit.m.kubee.dev/v1alpha1
+apiVersion: iaas.stackit.m.crossplane.io/v1alpha1
 kind: KeyPair
 metadata:
   annotations:
@@ -123,7 +123,7 @@ spec:
 
 ---
 
-apiVersion: loadbalancer.stackit.m.kubee.dev/v1alpha1
+apiVersion: loadbalancer.stackit.m.crossplane.io/v1alpha1
 kind: ObservabilityCredential
 metadata:
   annotations:
@@ -143,7 +143,7 @@ spec:
 
 ---
 
-apiVersion: iaas.stackit.m.kubee.dev/v1alpha1
+apiVersion: iaas.stackit.m.crossplane.io/v1alpha1
 kind: Network
 metadata:
   annotations:
@@ -165,7 +165,7 @@ spec:
 
 ---
 
-apiVersion: iaas.stackit.m.kubee.dev/v1alpha1
+apiVersion: iaas.stackit.m.crossplane.io/v1alpha1
 kind: NetworkInterface
 metadata:
   annotations:
@@ -185,7 +185,7 @@ spec:
 
 ---
 
-apiVersion: iaas.stackit.m.kubee.dev/v1alpha1
+apiVersion: iaas.stackit.m.crossplane.io/v1alpha1
 kind: Server
 metadata:
   annotations:

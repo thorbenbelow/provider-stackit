@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ACLInitParameters struct {
@@ -89,41 +89,6 @@ type ApplicationLoadBalancerParameters struct {
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 }
 
-type ArgusInitParameters struct {
-
-	// (String) Argus instance ID to choose which Argus instance is used. Required when enabled is set to true.
-	// Argus instance ID to choose which Argus instance is used. Required when enabled is set to `true`.
-	ArgusInstanceID *string `json:"argusInstanceId,omitempty" tf:"argus_instance_id,omitempty"`
-
-	// (Boolean) Enable IDP integration for the cluster.
-	// Flag to enable/disable Argus extensions.
-	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
-}
-
-type ArgusObservation struct {
-
-	// (String) Argus instance ID to choose which Argus instance is used. Required when enabled is set to true.
-	// Argus instance ID to choose which Argus instance is used. Required when enabled is set to `true`.
-	ArgusInstanceID *string `json:"argusInstanceId,omitempty" tf:"argus_instance_id,omitempty"`
-
-	// (Boolean) Enable IDP integration for the cluster.
-	// Flag to enable/disable Argus extensions.
-	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
-}
-
-type ArgusParameters struct {
-
-	// (String) Argus instance ID to choose which Argus instance is used. Required when enabled is set to true.
-	// Argus instance ID to choose which Argus instance is used. Required when enabled is set to `true`.
-	// +kubebuilder:validation:Optional
-	ArgusInstanceID *string `json:"argusInstanceId,omitempty" tf:"argus_instance_id,omitempty"`
-
-	// (Boolean) Enable IDP integration for the cluster.
-	// Flag to enable/disable Argus extensions.
-	// +kubebuilder:validation:Optional
-	Enabled *bool `json:"enabled" tf:"enabled,omitempty"`
-}
-
 type AuditInitParameters struct {
 
 	// (Boolean) Enable IDP integration for the cluster.
@@ -161,8 +126,13 @@ type ClusterInitParameters struct {
 	Hibernations []HibernationsInitParameters `json:"hibernations,omitempty" tf:"hibernations,omitempty"`
 
 	// only kubernetes_version_used field.
-	// The minimum Kubernetes version. This field will be used to set the minimum kubernetes version on creation/update of the cluster. If unset, the latest supported Kubernetes version will be used. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/version-updates/). To get the current kubernetes version being used for your cluster, use the read-only `kubernetes_version_used` field.
+	// The minimum Kubernetes version. This field will be used to set the minimum kubernetes version on creation/update of the cluster. If unset, the latest supported Kubernetes version will be used. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/operations/version-updates/). To get the current kubernetes version being used for your cluster, use the read-only `kubernetes_version_used` field.
 	KubernetesVersionMin *string `json:"kubernetesVersionMin,omitempty" tf:"kubernetes_version_min,omitempty"`
+
+	// value string pairs which can be attached to the cluster.
+	// Labels are key-value string pairs which can be attached to the cluster.
+	// +mapType=granular
+	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
 
 	// (Attributes) A single maintenance block as defined below. (see below for nested schema)
 	Maintenance *MaintenanceInitParameters `json:"maintenance,omitempty" tf:"maintenance,omitempty"`
@@ -185,11 +155,11 @@ type ClusterInitParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) The resource region. If not defined, the provider region is used.
 	// The resource region. If not defined, the provider region is used.
@@ -218,12 +188,17 @@ type ClusterObservation struct {
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// only kubernetes_version_used field.
-	// The minimum Kubernetes version. This field will be used to set the minimum kubernetes version on creation/update of the cluster. If unset, the latest supported Kubernetes version will be used. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/version-updates/). To get the current kubernetes version being used for your cluster, use the read-only `kubernetes_version_used` field.
+	// The minimum Kubernetes version. This field will be used to set the minimum kubernetes version on creation/update of the cluster. If unset, the latest supported Kubernetes version will be used. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/operations/version-updates/). To get the current kubernetes version being used for your cluster, use the read-only `kubernetes_version_used` field.
 	KubernetesVersionMin *string `json:"kubernetesVersionMin,omitempty" tf:"kubernetes_version_min,omitempty"`
 
 	// (String) Full Kubernetes version used. For example, if 1.22 was set in kubernetes_version_min, this value may result to 1.22.15. SKE automatically updates the cluster Kubernetes version if you have set maintenance.enable_kubernetes_version_updates to true or if there is a mandatory update, as described in General information for Kubernetes & OS updates.
-	// Full Kubernetes version used. For example, if 1.22 was set in `kubernetes_version_min`, this value may result to 1.22.15. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/version-updates/).
+	// Full Kubernetes version used. For example, if 1.22 was set in `kubernetes_version_min`, this value may result to 1.22.15. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/operations/version-updates/).
 	KubernetesVersionUsed *string `json:"kubernetesVersionUsed,omitempty" tf:"kubernetes_version_used,omitempty"`
+
+	// value string pairs which can be attached to the cluster.
+	// Labels are key-value string pairs which can be attached to the cluster.
+	// +mapType=granular
+	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
 
 	// (Attributes) A single maintenance block as defined below. (see below for nested schema)
 	Maintenance *MaintenanceObservation `json:"maintenance,omitempty" tf:"maintenance,omitempty"`
@@ -274,9 +249,15 @@ type ClusterParameters struct {
 	Hibernations []HibernationsParameters `json:"hibernations,omitempty" tf:"hibernations,omitempty"`
 
 	// only kubernetes_version_used field.
-	// The minimum Kubernetes version. This field will be used to set the minimum kubernetes version on creation/update of the cluster. If unset, the latest supported Kubernetes version will be used. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/version-updates/). To get the current kubernetes version being used for your cluster, use the read-only `kubernetes_version_used` field.
+	// The minimum Kubernetes version. This field will be used to set the minimum kubernetes version on creation/update of the cluster. If unset, the latest supported Kubernetes version will be used. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/operations/version-updates/). To get the current kubernetes version being used for your cluster, use the read-only `kubernetes_version_used` field.
 	// +kubebuilder:validation:Optional
 	KubernetesVersionMin *string `json:"kubernetesVersionMin,omitempty" tf:"kubernetes_version_min,omitempty"`
+
+	// value string pairs which can be attached to the cluster.
+	// Labels are key-value string pairs which can be attached to the cluster.
+	// +kubebuilder:validation:Optional
+	// +mapType=granular
+	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
 
 	// (Attributes) A single maintenance block as defined below. (see below for nested schema)
 	// +kubebuilder:validation:Optional
@@ -304,11 +285,11 @@ type ClusterParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) The resource region. If not defined, the provider region is used.
 	// The resource region. If not defined, the provider region is used.
@@ -394,9 +375,6 @@ type ExtensionsInitParameters struct {
 	// (Attributes) Application Load Balancer extension. (see below for nested schema)
 	ApplicationLoadBalancer *ApplicationLoadBalancerInitParameters `json:"applicationLoadBalancer,omitempty" tf:"application_load_balancer,omitempty"`
 
-	// (Attributes, Deprecated) A single argus block as defined below. This field is deprecated and will be removed 06 January 2026. (see below for nested schema)
-	Argus *ArgusInitParameters `json:"argus,omitempty" tf:"argus,omitempty"`
-
 	// (Attributes) DNS extension configuration (see below for nested schema)
 	DNS *DNSInitParameters `json:"dns,omitempty" tf:"dns,omitempty"`
 
@@ -411,9 +389,6 @@ type ExtensionsObservation struct {
 
 	// (Attributes) Application Load Balancer extension. (see below for nested schema)
 	ApplicationLoadBalancer *ApplicationLoadBalancerObservation `json:"applicationLoadBalancer,omitempty" tf:"application_load_balancer,omitempty"`
-
-	// (Attributes, Deprecated) A single argus block as defined below. This field is deprecated and will be removed 06 January 2026. (see below for nested schema)
-	Argus *ArgusObservation `json:"argus,omitempty" tf:"argus,omitempty"`
 
 	// (Attributes) DNS extension configuration (see below for nested schema)
 	DNS *DNSObservation `json:"dns,omitempty" tf:"dns,omitempty"`
@@ -431,10 +406,6 @@ type ExtensionsParameters struct {
 	// (Attributes) Application Load Balancer extension. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	ApplicationLoadBalancer *ApplicationLoadBalancerParameters `json:"applicationLoadBalancer,omitempty" tf:"application_load_balancer,omitempty"`
-
-	// (Attributes, Deprecated) A single argus block as defined below. This field is deprecated and will be removed 06 January 2026. (see below for nested schema)
-	// +kubebuilder:validation:Optional
-	Argus *ArgusParameters `json:"argus,omitempty" tf:"argus,omitempty"`
 
 	// (Attributes) DNS extension configuration (see below for nested schema)
 	// +kubebuilder:validation:Optional
@@ -531,11 +502,11 @@ type IdpParameters struct {
 type MaintenanceInitParameters struct {
 
 	// updates of the Kubernetes version. Defaults to true. SKE automatically updates the cluster Kubernetes version if you have set maintenance.enable_kubernetes_version_updates to true or if there is a mandatory update, as described in General information for Kubernetes & OS updates.
-	// Flag to enable/disable auto-updates of the Kubernetes version. Defaults to `true`. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/version-updates/).
+	// Flag to enable/disable auto-updates of the Kubernetes version. Defaults to `true`. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/operations/version-updates/).
 	EnableKubernetesVersionUpdates *bool `json:"enableKubernetesVersionUpdates,omitempty" tf:"enable_kubernetes_version_updates,omitempty"`
 
 	// updates of the OS image version. Defaults to true. SKE automatically updates the cluster Kubernetes version if you have set maintenance.enable_kubernetes_version_updates to true or if there is a mandatory update, as described in General information for Kubernetes & OS updates.
-	// Flag to enable/disable auto-updates of the OS image version. Defaults to `true`. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/version-updates/).
+	// Flag to enable/disable auto-updates of the OS image version. Defaults to `true`. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/operations/version-updates/).
 	EnableMachineImageVersionUpdates *bool `json:"enableMachineImageVersionUpdates,omitempty" tf:"enable_machine_image_version_updates,omitempty"`
 
 	// (String) End time of hibernation in crontab syntax. E.g. 0 8 * * * for waking up the cluster at 8am.
@@ -550,11 +521,11 @@ type MaintenanceInitParameters struct {
 type MaintenanceObservation struct {
 
 	// updates of the Kubernetes version. Defaults to true. SKE automatically updates the cluster Kubernetes version if you have set maintenance.enable_kubernetes_version_updates to true or if there is a mandatory update, as described in General information for Kubernetes & OS updates.
-	// Flag to enable/disable auto-updates of the Kubernetes version. Defaults to `true`. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/version-updates/).
+	// Flag to enable/disable auto-updates of the Kubernetes version. Defaults to `true`. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/operations/version-updates/).
 	EnableKubernetesVersionUpdates *bool `json:"enableKubernetesVersionUpdates,omitempty" tf:"enable_kubernetes_version_updates,omitempty"`
 
 	// updates of the OS image version. Defaults to true. SKE automatically updates the cluster Kubernetes version if you have set maintenance.enable_kubernetes_version_updates to true or if there is a mandatory update, as described in General information for Kubernetes & OS updates.
-	// Flag to enable/disable auto-updates of the OS image version. Defaults to `true`. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/version-updates/).
+	// Flag to enable/disable auto-updates of the OS image version. Defaults to `true`. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/operations/version-updates/).
 	EnableMachineImageVersionUpdates *bool `json:"enableMachineImageVersionUpdates,omitempty" tf:"enable_machine_image_version_updates,omitempty"`
 
 	// (String) End time of hibernation in crontab syntax. E.g. 0 8 * * * for waking up the cluster at 8am.
@@ -569,12 +540,12 @@ type MaintenanceObservation struct {
 type MaintenanceParameters struct {
 
 	// updates of the Kubernetes version. Defaults to true. SKE automatically updates the cluster Kubernetes version if you have set maintenance.enable_kubernetes_version_updates to true or if there is a mandatory update, as described in General information for Kubernetes & OS updates.
-	// Flag to enable/disable auto-updates of the Kubernetes version. Defaults to `true`. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/version-updates/).
+	// Flag to enable/disable auto-updates of the Kubernetes version. Defaults to `true`. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/operations/version-updates/).
 	// +kubebuilder:validation:Optional
 	EnableKubernetesVersionUpdates *bool `json:"enableKubernetesVersionUpdates,omitempty" tf:"enable_kubernetes_version_updates,omitempty"`
 
 	// updates of the OS image version. Defaults to true. SKE automatically updates the cluster Kubernetes version if you have set maintenance.enable_kubernetes_version_updates to true or if there is a mandatory update, as described in General information for Kubernetes & OS updates.
-	// Flag to enable/disable auto-updates of the OS image version. Defaults to `true`. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/version-updates/).
+	// Flag to enable/disable auto-updates of the OS image version. Defaults to `true`. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/operations/version-updates/).
 	// +kubebuilder:validation:Optional
 	EnableMachineImageVersionUpdates *bool `json:"enableMachineImageVersionUpdates,omitempty" tf:"enable_machine_image_version_updates,omitempty"`
 
@@ -635,7 +606,11 @@ type NodePoolsInitParameters struct {
 	// Specifies the container runtime. Defaults to `containerd`
 	Cri *string `json:"cri,omitempty" tf:"cri,omitempty"`
 
-	// (Map of String) Labels to add to each node.
+	// (Boolean) Enable workload isolation via Kata Containers for pods scheduled on this node pool. Note: This feature is in private preview. Enabling is only possible for enabled accounts. Otherwise the request will be rejected. Defaults to false.
+	// Enable workload isolation via Kata Containers for pods scheduled on this node pool. Note: This feature is in private preview. Enabling is only possible for enabled accounts. Otherwise the request will be rejected. Defaults to `false`.
+	Kata *bool `json:"kata,omitempty" tf:"kata,omitempty"`
+
+	// value string pairs which can be attached to the cluster.
 	// Labels to add to each node.
 	// +mapType=granular
 	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
@@ -673,7 +648,7 @@ type NodePoolsInitParameters struct {
 	OsVersion *string `json:"osVersion,omitempty" tf:"os_version,omitempty"`
 
 	// only os_version_used field.
-	// The minimum OS image version. This field will be used to set the minimum OS image version on creation/update of the cluster. If unset, the latest supported OS image version will be used. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/version-updates/). To get the current OS image version being used for the node pool, use the read-only `os_version_used` field.
+	// The minimum OS image version. This field will be used to set the minimum OS image version on creation/update of the cluster. If unset, the latest supported OS image version will be used. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/operations/version-updates/). To get the current OS image version being used for the node pool, use the read-only `os_version_used` field.
 	OsVersionMin *string `json:"osVersionMin,omitempty" tf:"os_version_min,omitempty"`
 
 	// (Attributes List) Specifies a taint list as defined below. (see below for nested schema)
@@ -702,7 +677,11 @@ type NodePoolsObservation struct {
 	// Specifies the container runtime. Defaults to `containerd`
 	Cri *string `json:"cri,omitempty" tf:"cri,omitempty"`
 
-	// (Map of String) Labels to add to each node.
+	// (Boolean) Enable workload isolation via Kata Containers for pods scheduled on this node pool. Note: This feature is in private preview. Enabling is only possible for enabled accounts. Otherwise the request will be rejected. Defaults to false.
+	// Enable workload isolation via Kata Containers for pods scheduled on this node pool. Note: This feature is in private preview. Enabling is only possible for enabled accounts. Otherwise the request will be rejected. Defaults to `false`.
+	Kata *bool `json:"kata,omitempty" tf:"kata,omitempty"`
+
+	// value string pairs which can be attached to the cluster.
 	// Labels to add to each node.
 	// +mapType=granular
 	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
@@ -740,11 +719,11 @@ type NodePoolsObservation struct {
 	OsVersion *string `json:"osVersion,omitempty" tf:"os_version,omitempty"`
 
 	// only os_version_used field.
-	// The minimum OS image version. This field will be used to set the minimum OS image version on creation/update of the cluster. If unset, the latest supported OS image version will be used. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/version-updates/). To get the current OS image version being used for the node pool, use the read-only `os_version_used` field.
+	// The minimum OS image version. This field will be used to set the minimum OS image version on creation/update of the cluster. If unset, the latest supported OS image version will be used. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/operations/version-updates/). To get the current OS image version being used for the node pool, use the read-only `os_version_used` field.
 	OsVersionMin *string `json:"osVersionMin,omitempty" tf:"os_version_min,omitempty"`
 
 	// (String) Full OS image version used. For example, if 3815.2 was set in os_version_min, this value may result to 3815.2.2. SKE automatically updates the cluster Kubernetes version if you have set maintenance.enable_kubernetes_version_updates to true or if there is a mandatory update, as described in General information for Kubernetes & OS updates.
-	// Full OS image version used. For example, if 3815.2 was set in `os_version_min`, this value may result to 3815.2.2. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/version-updates/).
+	// Full OS image version used. For example, if 3815.2 was set in `os_version_min`, this value may result to 3815.2.2. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/operations/version-updates/).
 	OsVersionUsed *string `json:"osVersionUsed,omitempty" tf:"os_version_used,omitempty"`
 
 	// (Attributes List) Specifies a taint list as defined below. (see below for nested schema)
@@ -776,7 +755,12 @@ type NodePoolsParameters struct {
 	// +kubebuilder:validation:Optional
 	Cri *string `json:"cri,omitempty" tf:"cri,omitempty"`
 
-	// (Map of String) Labels to add to each node.
+	// (Boolean) Enable workload isolation via Kata Containers for pods scheduled on this node pool. Note: This feature is in private preview. Enabling is only possible for enabled accounts. Otherwise the request will be rejected. Defaults to false.
+	// Enable workload isolation via Kata Containers for pods scheduled on this node pool. Note: This feature is in private preview. Enabling is only possible for enabled accounts. Otherwise the request will be rejected. Defaults to `false`.
+	// +kubebuilder:validation:Optional
+	Kata *bool `json:"kata,omitempty" tf:"kata,omitempty"`
+
+	// value string pairs which can be attached to the cluster.
 	// Labels to add to each node.
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
@@ -823,7 +807,7 @@ type NodePoolsParameters struct {
 	OsVersion *string `json:"osVersion,omitempty" tf:"os_version,omitempty"`
 
 	// only os_version_used field.
-	// The minimum OS image version. This field will be used to set the minimum OS image version on creation/update of the cluster. If unset, the latest supported OS image version will be used. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/version-updates/). To get the current OS image version being used for the node pool, use the read-only `os_version_used` field.
+	// The minimum OS image version. This field will be used to set the minimum OS image version on creation/update of the cluster. If unset, the latest supported OS image version will be used. SKE automatically updates the cluster Kubernetes version if you have set `maintenance.enable_kubernetes_version_updates` to true or if there is a mandatory update, as described in [General information for Kubernetes & OS updates](https://docs.stackit.cloud/products/runtime/kubernetes-engine/basics/operations/version-updates/). To get the current OS image version being used for the node pool, use the read-only `os_version_used` field.
 	// +kubebuilder:validation:Optional
 	OsVersionMin *string `json:"osVersionMin,omitempty" tf:"os_version_min,omitempty"`
 
@@ -927,8 +911,8 @@ type TaintsParameters struct {
 
 // ClusterSpec defines the desired state of Cluster
 type ClusterSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ClusterParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ClusterParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -944,8 +928,8 @@ type ClusterSpec struct {
 
 // ClusterStatus defines the observed state of Cluster.
 type ClusterStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ClusterObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ClusterObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

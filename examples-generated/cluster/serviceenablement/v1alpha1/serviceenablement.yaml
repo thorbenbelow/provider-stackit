@@ -1,0 +1,14 @@
+apiVersion: serviceenablement.stackit.crossplane.io/v1alpha1
+kind: ServiceEnablement
+metadata:
+  annotations:
+    meta.upbound.io/example-id: serviceenablement/v1alpha1/serviceenablement
+  labels:
+    testing.upbound.io/example-name: service_enablement_ske
+  name: service-enablement-ske
+spec:
+  forProvider:
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    serviceId: cloud.stackit.ske

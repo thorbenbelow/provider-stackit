@@ -46,7 +46,7 @@ stringData:
 Reference the Secret in a `ProviderConfig`:
 
 ```yaml
-apiVersion: stackit.kubee.dev/v1beta1
+apiVersion: stackit.crossplane.io/v1beta1
 kind: ProviderConfig
 metadata:
   name: default
@@ -64,7 +64,7 @@ spec:
 Provision STACKIT resources such as projects, networks, object storage buckets, or databases using declarative YAML:
 
 ```yaml
-apiVersion: resourcemanager.stackit.kubee.dev/v1alpha1
+apiVersion: resourcemanager.stackit.crossplane.io/v1alpha1
 kind: Project
 metadata:
   name: example-project
@@ -80,9 +80,9 @@ spec:
 `provider-stackit` covers STACKIT services including:
 * **Compute & Networking**: IaaS (servers, volumes, security groups, public IPs), ALB (Application Load Balancer), VPC, DNS, VPN
 * **Storage & Databases**: Object Storage, SFS (Shared File Storage), PostgresFlex, MongoDBFlex, MariaDB, Redis, Valkey, OpenSearch, SQLServerFlex
-* **Security & Governance**: KMS (Key Management Service), Secrets Manager, Authorization (IAM role assignments and custom roles), Resource Manager (Projects)
+* **Security & Governance**: KMS (Key Management Service), Secrets Manager, Authorization (IAM role assignments and custom roles), Resource Manager (Projects), Service Enablement
 * **Observability & Logging**: Observability / Argus, Logs, Telemetry Router
-* **Kubernetes & Cloud Native**: SKE (STACKIT Kubernetes Engine), Edge Cloud, Serverless Cloud Functions (SCF), Model Experiments & Model Serving
+* **Kubernetes & Cloud Native**: SKE (STACKIT Kubernetes Engine), Container Registry, Edge Cloud, Serverless Cloud Functions (SCF), Model Experiments & Model Serving
 
 ## Repository & Contributing
 

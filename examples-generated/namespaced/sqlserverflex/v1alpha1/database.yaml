@@ -1,4 +1,4 @@
-apiVersion: sqlserverflex.stackit.m.kubee.dev/v1alpha1
+apiVersion: sqlserverflex.stackit.m.crossplane.io/v1alpha1
 kind: Database
 metadata:
   annotations:

@@ -1,4 +1,4 @@
-apiVersion: sfs.stackit.kubee.dev/v1alpha1
+apiVersion: sfs.stackit.crossplane.io/v1alpha1
 kind: ProjectLock
 metadata:
   annotations:

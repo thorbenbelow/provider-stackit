@@ -1,4 +1,4 @@
-apiVersion: iaas.stackit.kubee.dev/v1alpha1
+apiVersion: iaas.stackit.crossplane.io/v1alpha1
 kind: VolumeAutomation
 metadata:
   annotations:
@@ -8,11 +8,12 @@ metadata:
   name: example
 spec:
   forProvider:
-    description: Creates daily volume snapshots and keeps the last 7.
+    description: Creates daily recovery points for all volumes with specified label
     input: |-
       ${jsonencode({
           kind                = "VolumeRecoveryPointManagement"
           inheritVolumeLabels = false
+          recoveryPointName   = "example-name-001"
           recoveryPointLabels = {
             "exampleLabelKey1" = "exampleLabelValue1"
             "exampleLabelKey2" = "exampleLabelValue2"

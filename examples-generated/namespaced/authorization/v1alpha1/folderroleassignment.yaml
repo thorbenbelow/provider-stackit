@@ -1,4 +1,4 @@
-apiVersion: authorization.stackit.m.kubee.dev/v1alpha1
+apiVersion: authorization.stackit.m.crossplane.io/v1alpha1
 kind: FolderRoleAssignment
 metadata:
   annotations:
@@ -17,7 +17,7 @@ spec:
 
 ---
 
-apiVersion: resourcemanager.stackit.m.kubee.dev/v1alpha1
+apiVersion: resourcemanager.stackit.m.crossplane.io/v1alpha1
 kind: Folder
 metadata:
   annotations:

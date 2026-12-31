@@ -1,4 +1,4 @@
-apiVersion: dns.stackit.m.kubee.dev/v1alpha1
+apiVersion: dns.stackit.m.crossplane.io/v1alpha1
 kind: Zone
 metadata:
   annotations:

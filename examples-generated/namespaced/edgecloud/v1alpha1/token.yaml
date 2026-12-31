@@ -1,4 +1,4 @@
-apiVersion: edgecloud.stackit.m.kubee.dev/v1alpha1
+apiVersion: edgecloud.stackit.m.crossplane.io/v1alpha1
 kind: Token
 metadata:
   annotations:
@@ -19,7 +19,7 @@ spec:
 
 ---
 
-apiVersion: edgecloud.stackit.m.kubee.dev/v1alpha1
+apiVersion: edgecloud.stackit.m.crossplane.io/v1alpha1
 kind: Instance
 metadata:
   annotations:

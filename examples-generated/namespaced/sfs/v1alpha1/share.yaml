@@ -1,4 +1,4 @@
-apiVersion: sfs.stackit.m.kubee.dev/v1alpha1
+apiVersion: sfs.stackit.m.crossplane.io/v1alpha1
 kind: Share
 metadata:
   annotations:

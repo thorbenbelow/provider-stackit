@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ShareInitParameters struct {
@@ -30,11 +29,11 @@ type ShareInitParameters struct {
 
 	// Reference to a ExportPolicy in sfs to populate exportPolicy.
 	// +kubebuilder:validation:Optional
-	ExportPolicyRef *v1.NamespacedReference `json:"exportPolicyRef,omitempty" tf:"-"`
+	ExportPolicyRef *v2.NamespacedReference `json:"exportPolicyRef,omitempty" tf:"-"`
 
 	// Selector for a ExportPolicy in sfs to populate exportPolicy.
 	// +kubebuilder:validation:Optional
-	ExportPolicySelector *v1.NamespacedSelector `json:"exportPolicySelector,omitempty" tf:"-"`
+	ExportPolicySelector *v2.NamespacedSelector `json:"exportPolicySelector,omitempty" tf:"-"`
 
 	// value string pairs which can be attached to the resource.
 	// Labels are key-value string pairs which can be attached to the resource.
@@ -53,11 +52,11 @@ type ShareInitParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) The resource region. If not defined, the provider region is used.
 	// The resource region. If not defined, the provider region is used.
@@ -71,11 +70,11 @@ type ShareInitParameters struct {
 
 	// Reference to a ResourcePool in sfs to populate resourcePoolId.
 	// +kubebuilder:validation:Optional
-	ResourcePoolIDRef *v1.NamespacedReference `json:"resourcePoolIdRef,omitempty" tf:"-"`
+	ResourcePoolIDRef *v2.NamespacedReference `json:"resourcePoolIdRef,omitempty" tf:"-"`
 
 	// Selector for a ResourcePool in sfs to populate resourcePoolId.
 	// +kubebuilder:validation:Optional
-	ResourcePoolIDSelector *v1.NamespacedSelector `json:"resourcePoolIdSelector,omitempty" tf:"-"`
+	ResourcePoolIDSelector *v2.NamespacedSelector `json:"resourcePoolIdSelector,omitempty" tf:"-"`
 
 	// (Number) Space hard limit for the Share.
 	// If zero, the Share will have access to the full space of the Resource Pool it lives in.
@@ -156,11 +155,11 @@ type ShareParameters struct {
 
 	// Reference to a ExportPolicy in sfs to populate exportPolicy.
 	// +kubebuilder:validation:Optional
-	ExportPolicyRef *v1.NamespacedReference `json:"exportPolicyRef,omitempty" tf:"-"`
+	ExportPolicyRef *v2.NamespacedReference `json:"exportPolicyRef,omitempty" tf:"-"`
 
 	// Selector for a ExportPolicy in sfs to populate exportPolicy.
 	// +kubebuilder:validation:Optional
-	ExportPolicySelector *v1.NamespacedSelector `json:"exportPolicySelector,omitempty" tf:"-"`
+	ExportPolicySelector *v2.NamespacedSelector `json:"exportPolicySelector,omitempty" tf:"-"`
 
 	// value string pairs which can be attached to the resource.
 	// Labels are key-value string pairs which can be attached to the resource.
@@ -182,11 +181,11 @@ type ShareParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) The resource region. If not defined, the provider region is used.
 	// The resource region. If not defined, the provider region is used.
@@ -202,11 +201,11 @@ type ShareParameters struct {
 
 	// Reference to a ResourcePool in sfs to populate resourcePoolId.
 	// +kubebuilder:validation:Optional
-	ResourcePoolIDRef *v1.NamespacedReference `json:"resourcePoolIdRef,omitempty" tf:"-"`
+	ResourcePoolIDRef *v2.NamespacedReference `json:"resourcePoolIdRef,omitempty" tf:"-"`
 
 	// Selector for a ResourcePool in sfs to populate resourcePoolId.
 	// +kubebuilder:validation:Optional
-	ResourcePoolIDSelector *v1.NamespacedSelector `json:"resourcePoolIdSelector,omitempty" tf:"-"`
+	ResourcePoolIDSelector *v2.NamespacedSelector `json:"resourcePoolIdSelector,omitempty" tf:"-"`
 
 	// (Number) Space hard limit for the Share.
 	// If zero, the Share will have access to the full space of the Resource Pool it lives in.
@@ -237,8 +236,8 @@ type ShareSpec struct {
 
 // ShareStatus defines the observed state of Share.
 type ShareStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ShareObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ShareObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

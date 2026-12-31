@@ -1,4 +1,4 @@
-apiVersion: cdn.stackit.kubee.dev/v1alpha1
+apiVersion: cdn.stackit.crossplane.io/v1alpha1
 kind: Distribution
 metadata:
   annotations:
@@ -21,6 +21,13 @@ spec:
       - CH
       blockedIps:
       - 1.1.1.1
+      cacheConfig:
+        cacheKeyHeaders:
+        - Accept-Language
+        queryStringVaryEnabled: true
+        queryStringVaryParameters:
+        - page
+        - sort
       defaultCacheDuration: P1DT2H30M
       monthlyLimitBytes: 1048576
       optimizer:
@@ -34,3 +41,46 @@ spec:
     projectIdSelector:
       matchLabels:
         testing.upbound.io/example-name: example
+
+---
+
+apiVersion: logs.stackit.crossplane.io/v1alpha1
+kind: AccessToken
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cdn/v1alpha1/distribution
+  labels:
+    testing.upbound.io/example-name: logs_token
+  name: logs-token
+spec:
+  forProvider:
+    displayName: cdn-logs-token-example
+    instanceIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: logs
+    permissions:
+    - read
+    - write
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    region: eu01
+
+---
+
+apiVersion: logs.stackit.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cdn/v1alpha1/distribution
+  labels:
+    testing.upbound.io/example-name: logs
+  name: logs
+spec:
+  forProvider:
+    displayName: cdn-logs-example
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    region: eu01
+    retentionDays: 30

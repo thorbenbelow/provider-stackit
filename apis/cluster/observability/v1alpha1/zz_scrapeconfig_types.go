@@ -10,14 +10,14 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type BasicAuthInitParameters struct {
 
 	// (String, Sensitive) Specifies basic auth password.
 	// Specifies basic auth password.
-	PasswordSecretRef v1.SecretKeySelector `json:"passwordSecretRef" tf:"-"`
+	PasswordSecretRef v2.SecretKeySelector `json:"passwordSecretRef" tf:"-"`
 
 	// (String) Specifies basic auth username.
 	// Specifies basic auth username.
@@ -36,7 +36,7 @@ type BasicAuthParameters struct {
 	// (String, Sensitive) Specifies basic auth password.
 	// Specifies basic auth password.
 	// +kubebuilder:validation:Optional
-	PasswordSecretRef v1.SecretKeySelector `json:"passwordSecretRef" tf:"-"`
+	PasswordSecretRef v2.SecretKeySelector `json:"passwordSecretRef" tf:"-"`
 
 	// (String) Specifies basic auth username.
 	// Specifies basic auth username.
@@ -79,11 +79,11 @@ type ScrapeconfigInitParameters struct {
 
 	// Reference to a Instance in observability to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRef *v1.Reference `json:"instanceIdRef,omitempty" tf:"-"`
+	InstanceIDRef *v2.Reference `json:"instanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in observability to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.Selector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.Selector `json:"instanceIdSelector,omitempty" tf:"-"`
 
 	// (String) Specifies the job scraping url path. E.g. /metrics.
 	// Specifies the job scraping url path. E.g. `/metrics`.
@@ -101,11 +101,11 @@ type ScrapeconfigInitParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (Attributes) A SAML2 configuration block. (see below for nested schema)
 	Saml2 *Saml2InitParameters `json:"saml2,omitempty" tf:"saml2,omitempty"`
@@ -192,11 +192,11 @@ type ScrapeconfigParameters struct {
 
 	// Reference to a Instance in observability to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRef *v1.Reference `json:"instanceIdRef,omitempty" tf:"-"`
+	InstanceIDRef *v2.Reference `json:"instanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in observability to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.Selector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.Selector `json:"instanceIdSelector,omitempty" tf:"-"`
 
 	// (String) Specifies the job scraping url path. E.g. /metrics.
 	// Specifies the job scraping url path. E.g. `/metrics`.
@@ -217,11 +217,11 @@ type ScrapeconfigParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (Attributes) A SAML2 configuration block. (see below for nested schema)
 	// +kubebuilder:validation:Optional
@@ -292,8 +292,8 @@ type TargetsParameters struct {
 
 // ScrapeconfigSpec defines the desired state of Scrapeconfig
 type ScrapeconfigSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ScrapeconfigParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ScrapeconfigParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -309,8 +309,8 @@ type ScrapeconfigSpec struct {
 
 // ScrapeconfigStatus defines the observed state of Scrapeconfig.
 type ScrapeconfigStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ScrapeconfigObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ScrapeconfigObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

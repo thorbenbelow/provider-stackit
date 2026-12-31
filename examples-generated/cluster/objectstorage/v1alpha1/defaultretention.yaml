@@ -1,4 +1,4 @@
-apiVersion: objectstorage.stackit.kubee.dev/v1alpha1
+apiVersion: objectstorage.stackit.crossplane.io/v1alpha1
 kind: DefaultRetention
 metadata:
   annotations:
@@ -19,7 +19,7 @@ spec:
 
 ---
 
-apiVersion: objectstorage.stackit.kubee.dev/v1alpha1
+apiVersion: objectstorage.stackit.crossplane.io/v1alpha1
 kind: Bucket
 metadata:
   annotations:
@@ -37,7 +37,7 @@ spec:
 
 ---
 
-apiVersion: objectstorage.stackit.kubee.dev/v1alpha1
+apiVersion: objectstorage.stackit.crossplane.io/v1alpha1
 kind: ComplianceLock
 metadata:
   annotations:

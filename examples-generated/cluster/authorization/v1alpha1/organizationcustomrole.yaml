@@ -1,4 +1,4 @@
-apiVersion: authorization.stackit.kubee.dev/v1alpha1
+apiVersion: authorization.stackit.crossplane.io/v1alpha1
 kind: OrganizationCustomRole
 metadata:
   annotations:

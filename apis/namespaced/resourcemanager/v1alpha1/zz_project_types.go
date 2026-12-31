@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ProjectInitParameters struct {
@@ -39,11 +38,11 @@ type ProjectInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate parentContainerId.
 	// +kubebuilder:validation:Optional
-	ParentContainerIDRef *v1.NamespacedReference `json:"parentContainerIdRef,omitempty" tf:"-"`
+	ParentContainerIDRef *v2.NamespacedReference `json:"parentContainerIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate parentContainerId.
 	// +kubebuilder:validation:Optional
-	ParentContainerIDSelector *v1.NamespacedSelector `json:"parentContainerIdSelector,omitempty" tf:"-"`
+	ParentContainerIDSelector *v2.NamespacedSelector `json:"parentContainerIdSelector,omitempty" tf:"-"`
 }
 
 type ProjectObservation struct {
@@ -116,11 +115,11 @@ type ProjectParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate parentContainerId.
 	// +kubebuilder:validation:Optional
-	ParentContainerIDRef *v1.NamespacedReference `json:"parentContainerIdRef,omitempty" tf:"-"`
+	ParentContainerIDRef *v2.NamespacedReference `json:"parentContainerIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate parentContainerId.
 	// +kubebuilder:validation:Optional
-	ParentContainerIDSelector *v1.NamespacedSelector `json:"parentContainerIdSelector,omitempty" tf:"-"`
+	ParentContainerIDSelector *v2.NamespacedSelector `json:"parentContainerIdSelector,omitempty" tf:"-"`
 }
 
 // ProjectSpec defines the desired state of Project
@@ -142,8 +141,8 @@ type ProjectSpec struct {
 
 // ProjectStatus defines the observed state of Project.
 type ProjectStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ProjectObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ProjectObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

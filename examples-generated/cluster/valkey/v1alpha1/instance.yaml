@@ -1,4 +1,4 @@
-apiVersion: valkey.stackit.kubee.dev/v1alpha1
+apiVersion: valkey.stackit.crossplane.io/v1alpha1
 kind: Instance
 metadata:
   annotations:

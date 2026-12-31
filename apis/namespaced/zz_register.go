@@ -13,6 +13,7 @@ import (
 	v1alpha1 "github.com/thorbenbelow/provider-stackit/apis/namespaced/alb/v1alpha1"
 	v1alpha1authorization "github.com/thorbenbelow/provider-stackit/apis/namespaced/authorization/v1alpha1"
 	v1alpha1cdn "github.com/thorbenbelow/provider-stackit/apis/namespaced/cdn/v1alpha1"
+	v1alpha1containerregistry "github.com/thorbenbelow/provider-stackit/apis/namespaced/containerregistry/v1alpha1"
 	v1alpha1dns "github.com/thorbenbelow/provider-stackit/apis/namespaced/dns/v1alpha1"
 	v1alpha1dremio "github.com/thorbenbelow/provider-stackit/apis/namespaced/dremio/v1alpha1"
 	v1alpha1edgecloud "github.com/thorbenbelow/provider-stackit/apis/namespaced/edgecloud/v1alpha1"
@@ -37,6 +38,7 @@ import (
 	v1alpha1scf "github.com/thorbenbelow/provider-stackit/apis/namespaced/scf/v1alpha1"
 	v1alpha1secretsmanager "github.com/thorbenbelow/provider-stackit/apis/namespaced/secretsmanager/v1alpha1"
 	v1alpha1serviceaccount "github.com/thorbenbelow/provider-stackit/apis/namespaced/serviceaccount/v1alpha1"
+	v1alpha1serviceenablement "github.com/thorbenbelow/provider-stackit/apis/namespaced/serviceenablement/v1alpha1"
 	v1alpha1sfs "github.com/thorbenbelow/provider-stackit/apis/namespaced/sfs/v1alpha1"
 	v1alpha1ske "github.com/thorbenbelow/provider-stackit/apis/namespaced/ske/v1alpha1"
 	v1alpha1sqlserverflex "github.com/thorbenbelow/provider-stackit/apis/namespaced/sqlserverflex/v1alpha1"
@@ -54,6 +56,7 @@ func init() {
 		v1alpha1.SchemeBuilder.AddToScheme,
 		v1alpha1authorization.SchemeBuilder.AddToScheme,
 		v1alpha1cdn.SchemeBuilder.AddToScheme,
+		v1alpha1containerregistry.SchemeBuilder.AddToScheme,
 		v1alpha1dns.SchemeBuilder.AddToScheme,
 		v1alpha1dremio.SchemeBuilder.AddToScheme,
 		v1alpha1edgecloud.SchemeBuilder.AddToScheme,
@@ -78,6 +81,7 @@ func init() {
 		v1alpha1scf.SchemeBuilder.AddToScheme,
 		v1alpha1secretsmanager.SchemeBuilder.AddToScheme,
 		v1alpha1serviceaccount.SchemeBuilder.AddToScheme,
+		v1alpha1serviceenablement.SchemeBuilder.AddToScheme,
 		v1alpha1sfs.SchemeBuilder.AddToScheme,
 		v1alpha1ske.SchemeBuilder.AddToScheme,
 		v1alpha1sqlserverflex.SchemeBuilder.AddToScheme,

@@ -23,6 +23,7 @@ import (
 	serviceaccountroleassignment "github.com/thorbenbelow/provider-stackit/internal/controller/cluster/authorization/serviceaccountroleassignment"
 	customdomain "github.com/thorbenbelow/provider-stackit/internal/controller/cluster/cdn/customdomain"
 	distribution "github.com/thorbenbelow/provider-stackit/internal/controller/cluster/cdn/distribution"
+	artifactory "github.com/thorbenbelow/provider-stackit/internal/controller/cluster/containerregistry/artifactory"
 	recordset "github.com/thorbenbelow/provider-stackit/internal/controller/cluster/dns/recordset"
 	zone "github.com/thorbenbelow/provider-stackit/internal/controller/cluster/dns/zone"
 	instance "github.com/thorbenbelow/provider-stackit/internal/controller/cluster/dremio/instance"
@@ -103,6 +104,7 @@ import (
 	federatedidentityprovider "github.com/thorbenbelow/provider-stackit/internal/controller/cluster/serviceaccount/federatedidentityprovider"
 	keyserviceaccount "github.com/thorbenbelow/provider-stackit/internal/controller/cluster/serviceaccount/key"
 	serviceaccount "github.com/thorbenbelow/provider-stackit/internal/controller/cluster/serviceaccount/serviceaccount"
+	serviceenablement "github.com/thorbenbelow/provider-stackit/internal/controller/cluster/serviceenablement/serviceenablement"
 	exportpolicy "github.com/thorbenbelow/provider-stackit/internal/controller/cluster/sfs/exportpolicy"
 	projectlock "github.com/thorbenbelow/provider-stackit/internal/controller/cluster/sfs/projectlock"
 	resourcepool "github.com/thorbenbelow/provider-stackit/internal/controller/cluster/sfs/resourcepool"
@@ -145,6 +147,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		serviceaccountroleassignment.Setup,
 		customdomain.Setup,
 		distribution.Setup,
+		artifactory.Setup,
 		recordset.Setup,
 		zone.Setup,
 		instance.Setup,
@@ -225,6 +228,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		federatedidentityprovider.Setup,
 		keyserviceaccount.Setup,
 		serviceaccount.Setup,
+		serviceenablement.Setup,
 		exportpolicy.Setup,
 		projectlock.Setup,
 		resourcepool.Setup,
@@ -273,6 +277,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		serviceaccountroleassignment.SetupGated,
 		customdomain.SetupGated,
 		distribution.SetupGated,
+		artifactory.SetupGated,
 		recordset.SetupGated,
 		zone.SetupGated,
 		instance.SetupGated,
@@ -353,6 +358,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		federatedidentityprovider.SetupGated,
 		keyserviceaccount.SetupGated,
 		serviceaccount.SetupGated,
+		serviceenablement.SetupGated,
 		exportpolicy.SetupGated,
 		projectlock.SetupGated,
 		resourcepool.SetupGated,
@@ -377,6 +383,135 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		gateway.SetupGated,
 	} {
 		if err := setup(mgr, o); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// SetupWebhookWithManager registers conversion webhooks for all resource kinds in the group.
+func SetupWebhookWithManager(mgr ctrl.Manager) error {
+	for _, setup := range []func(ctrl.Manager) error{
+		applicationloadbalancer.SetupWebhookWithManager,
+		certificate.SetupWebhookWithManager,
+		wafconfiguration.SetupWebhookWithManager,
+		wafcustomrulegroup.SetupWebhookWithManager,
+		wafmanagedruleset.SetupWebhookWithManager,
+		foldercustomrole.SetupWebhookWithManager,
+		folderroleassignment.SetupWebhookWithManager,
+		organizationcustomrole.SetupWebhookWithManager,
+		organizationroleassignment.SetupWebhookWithManager,
+		projectcustomrole.SetupWebhookWithManager,
+		projectroleassignment.SetupWebhookWithManager,
+		serviceaccountroleassignment.SetupWebhookWithManager,
+		customdomain.SetupWebhookWithManager,
+		distribution.SetupWebhookWithManager,
+		artifactory.SetupWebhookWithManager,
+		recordset.SetupWebhookWithManager,
+		zone.SetupWebhookWithManager,
+		instance.SetupWebhookWithManager,
+		user.SetupWebhookWithManager,
+		instanceedgecloud.SetupWebhookWithManager,
+		kubeconfig.SetupWebhookWithManager,
+		token.SetupWebhookWithManager,
+		instancegit.SetupWebhookWithManager,
+		affinitygroup.SetupWebhookWithManager,
+		image.SetupWebhookWithManager,
+		keypair.SetupWebhookWithManager,
+		network.SetupWebhookWithManager,
+		networkarea.SetupWebhookWithManager,
+		networkarearegion.SetupWebhookWithManager,
+		networkarearoute.SetupWebhookWithManager,
+		networkinterface.SetupWebhookWithManager,
+		publicip.SetupWebhookWithManager,
+		publicipassociate.SetupWebhookWithManager,
+		routingtable.SetupWebhookWithManager,
+		routingtableroute.SetupWebhookWithManager,
+		securitygroup.SetupWebhookWithManager,
+		securitygrouprule.SetupWebhookWithManager,
+		server.SetupWebhookWithManager,
+		serverbackupenable.SetupWebhookWithManager,
+		serverbackupschedule.SetupWebhookWithManager,
+		servernetworkinterfaceattach.SetupWebhookWithManager,
+		serverserviceaccountattach.SetupWebhookWithManager,
+		serverupdateenable.SetupWebhookWithManager,
+		serverupdateschedule.SetupWebhookWithManager,
+		servervolumeattach.SetupWebhookWithManager,
+		volume.SetupWebhookWithManager,
+		volumeautomation.SetupWebhookWithManager,
+		runner.SetupWebhookWithManager,
+		key.SetupWebhookWithManager,
+		keyring.SetupWebhookWithManager,
+		wrappingkey.SetupWebhookWithManager,
+		loadbalancer.SetupWebhookWithManager,
+		observabilitycredential.SetupWebhookWithManager,
+		credential.SetupWebhookWithManager,
+		instancelogme.SetupWebhookWithManager,
+		accesstoken.SetupWebhookWithManager,
+		instancelogs.SetupWebhookWithManager,
+		credentialmariadb.SetupWebhookWithManager,
+		instancemariadb.SetupWebhookWithManager,
+		instancemodelexperiments.SetupWebhookWithManager,
+		tokenmodelexperiments.SetupWebhookWithManager,
+		tokenmodelserving.SetupWebhookWithManager,
+		instancemongodbflex.SetupWebhookWithManager,
+		usermongodbflex.SetupWebhookWithManager,
+		bucket.SetupWebhookWithManager,
+		compliancelock.SetupWebhookWithManager,
+		credentialobjectstorage.SetupWebhookWithManager,
+		credentialsgroup.SetupWebhookWithManager,
+		defaultretention.SetupWebhookWithManager,
+		alertgroup.SetupWebhookWithManager,
+		credentialobservability.SetupWebhookWithManager,
+		instanceobservability.SetupWebhookWithManager,
+		logalertgroup.SetupWebhookWithManager,
+		scrapeconfig.SetupWebhookWithManager,
+		credentialopensearch.SetupWebhookWithManager,
+		instanceopensearch.SetupWebhookWithManager,
+		database.SetupWebhookWithManager,
+		instancepostgresflex.SetupWebhookWithManager,
+		userpostgresflex.SetupWebhookWithManager,
+		providerconfig.SetupWebhookWithManager,
+		credentialrabbitmq.SetupWebhookWithManager,
+		instancerabbitmq.SetupWebhookWithManager,
+		credentialredis.SetupWebhookWithManager,
+		instanceredis.SetupWebhookWithManager,
+		folder.SetupWebhookWithManager,
+		project.SetupWebhookWithManager,
+		organization.SetupWebhookWithManager,
+		organizationmanager.SetupWebhookWithManager,
+		instancesecretsmanager.SetupWebhookWithManager,
+		instancerolebindingv1.SetupWebhookWithManager,
+		secretgrouprolebindingv1.SetupWebhookWithManager,
+		usersecretsmanager.SetupWebhookWithManager,
+		federatedidentityprovider.SetupWebhookWithManager,
+		keyserviceaccount.SetupWebhookWithManager,
+		serviceaccount.SetupWebhookWithManager,
+		serviceenablement.SetupWebhookWithManager,
+		exportpolicy.SetupWebhookWithManager,
+		projectlock.SetupWebhookWithManager,
+		resourcepool.SetupWebhookWithManager,
+		share.SetupWebhookWithManager,
+		cluster.SetupWebhookWithManager,
+		kubeconfigske.SetupWebhookWithManager,
+		databasesqlserverflex.SetupWebhookWithManager,
+		instancesqlserverflex.SetupWebhookWithManager,
+		usersqlserverflex.SetupWebhookWithManager,
+		accesstokentelemetryrouter.SetupWebhookWithManager,
+		destination.SetupWebhookWithManager,
+		instancetelemetryrouter.SetupWebhookWithManager,
+		telemetrylink.SetupWebhookWithManager,
+		credentialvalkey.SetupWebhookWithManager,
+		instancevalkey.SetupWebhookWithManager,
+		networkrange.SetupWebhookWithManager,
+		region.SetupWebhookWithManager,
+		routingtablevpc.SetupWebhookWithManager,
+		routingtablestaticroute.SetupWebhookWithManager,
+		vpc.SetupWebhookWithManager,
+		connection.SetupWebhookWithManager,
+		gateway.SetupWebhookWithManager,
+	} {
+		if err := setup(mgr); err != nil {
 			return err
 		}
 	}

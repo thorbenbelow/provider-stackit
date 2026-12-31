@@ -1,4 +1,4 @@
-apiVersion: iaas.stackit.kubee.dev/v1alpha1
+apiVersion: iaas.stackit.crossplane.io/v1alpha1
 kind: SecurityGroupRule
 metadata:
   annotations:

@@ -1,4 +1,4 @@
-apiVersion: dns.stackit.kubee.dev/v1alpha1
+apiVersion: dns.stackit.crossplane.io/v1alpha1
 kind: RecordSet
 metadata:
   annotations:

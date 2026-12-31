@@ -10,15 +10,16 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ServerBackupEnableInitParameters struct {
 
+	// (String) The backup policy ID.
 	// The backup policy ID.
 	BackupPolicyID *string `json:"backupPolicyId,omitempty" tf:"backup_policy_id,omitempty"`
 
+	// (String) STACKIT Project ID to which the server backup enable is associated.
 	// STACKIT Project ID to which the server backup enable is associated.
 	// +crossplane:generate:reference:type=github.com/thorbenbelow/provider-stackit/apis/namespaced/resourcemanager/v1alpha1.Project
 	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("project_id",true)
@@ -26,15 +27,17 @@ type ServerBackupEnableInitParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
 
+	// (String) The resource region. If not defined, the provider region is used.
 	// The resource region. If not defined, the provider region is used.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
+	// (String) Server ID to which the server backup enable is associated.
 	// Server ID to which the server backup enable is associated.
 	// +crossplane:generate:reference:type=github.com/thorbenbelow/provider-stackit/apis/namespaced/iaas/v1alpha1.Server
 	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("server_id",true)
@@ -42,39 +45,47 @@ type ServerBackupEnableInitParameters struct {
 
 	// Reference to a Server in iaas to populate serverId.
 	// +kubebuilder:validation:Optional
-	ServerIDRef *v1.NamespacedReference `json:"serverIdRef,omitempty" tf:"-"`
+	ServerIDRef *v2.NamespacedReference `json:"serverIdRef,omitempty" tf:"-"`
 
 	// Selector for a Server in iaas to populate serverId.
 	// +kubebuilder:validation:Optional
-	ServerIDSelector *v1.NamespacedSelector `json:"serverIdSelector,omitempty" tf:"-"`
+	ServerIDSelector *v2.NamespacedSelector `json:"serverIdSelector,omitempty" tf:"-"`
 }
 
 type ServerBackupEnableObservation struct {
 
+	// (String) The backup policy ID.
 	// The backup policy ID.
 	BackupPolicyID *string `json:"backupPolicyId,omitempty" tf:"backup_policy_id,omitempty"`
 
+	// (Boolean) Set to true if the service is enabled.
 	// Set to true if the service is enabled.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
+	// It is structured as "project_id,server_id,region".
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
+	// (String) STACKIT Project ID to which the server backup enable is associated.
 	// STACKIT Project ID to which the server backup enable is associated.
 	ProjectID *string `json:"projectId,omitempty" tf:"project_id,omitempty"`
 
+	// (String) The resource region. If not defined, the provider region is used.
 	// The resource region. If not defined, the provider region is used.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
+	// (String) Server ID to which the server backup enable is associated.
 	// Server ID to which the server backup enable is associated.
 	ServerID *string `json:"serverId,omitempty" tf:"server_id,omitempty"`
 }
 
 type ServerBackupEnableParameters struct {
 
+	// (String) The backup policy ID.
 	// The backup policy ID.
 	// +kubebuilder:validation:Optional
 	BackupPolicyID *string `json:"backupPolicyId,omitempty" tf:"backup_policy_id,omitempty"`
 
+	// (String) STACKIT Project ID to which the server backup enable is associated.
 	// STACKIT Project ID to which the server backup enable is associated.
 	// +crossplane:generate:reference:type=github.com/thorbenbelow/provider-stackit/apis/namespaced/resourcemanager/v1alpha1.Project
 	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("project_id",true)
@@ -83,16 +94,18 @@ type ServerBackupEnableParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
 
+	// (String) The resource region. If not defined, the provider region is used.
 	// The resource region. If not defined, the provider region is used.
 	// +kubebuilder:validation:Optional
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
+	// (String) Server ID to which the server backup enable is associated.
 	// Server ID to which the server backup enable is associated.
 	// +crossplane:generate:reference:type=github.com/thorbenbelow/provider-stackit/apis/namespaced/iaas/v1alpha1.Server
 	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("server_id",true)
@@ -101,11 +114,11 @@ type ServerBackupEnableParameters struct {
 
 	// Reference to a Server in iaas to populate serverId.
 	// +kubebuilder:validation:Optional
-	ServerIDRef *v1.NamespacedReference `json:"serverIdRef,omitempty" tf:"-"`
+	ServerIDRef *v2.NamespacedReference `json:"serverIdRef,omitempty" tf:"-"`
 
 	// Selector for a Server in iaas to populate serverId.
 	// +kubebuilder:validation:Optional
-	ServerIDSelector *v1.NamespacedSelector `json:"serverIdSelector,omitempty" tf:"-"`
+	ServerIDSelector *v2.NamespacedSelector `json:"serverIdSelector,omitempty" tf:"-"`
 }
 
 // ServerBackupEnableSpec defines the desired state of ServerBackupEnable
@@ -127,15 +140,15 @@ type ServerBackupEnableSpec struct {
 
 // ServerBackupEnableStatus defines the observed state of ServerBackupEnable.
 type ServerBackupEnableStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ServerBackupEnableObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ServerBackupEnableObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// ServerBackupEnable is the Schema for the ServerBackupEnables API. <no value>
+// ServerBackupEnable is the Schema for the ServerBackupEnables API. Server backup enable resource schema. Must have a region specified in the provider configuration. Always use only one enable resource per server.
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

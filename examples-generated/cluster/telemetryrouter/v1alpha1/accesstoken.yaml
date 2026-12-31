@@ -1,4 +1,4 @@
-apiVersion: telemetryrouter.stackit.kubee.dev/v1alpha1
+apiVersion: telemetryrouter.stackit.crossplane.io/v1alpha1
 kind: AccessToken
 metadata:
   annotations:

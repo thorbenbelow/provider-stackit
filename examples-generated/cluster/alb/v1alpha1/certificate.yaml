@@ -1,4 +1,4 @@
-apiVersion: alb.stackit.kubee.dev/v1alpha1
+apiVersion: alb.stackit.crossplane.io/v1alpha1
 kind: Certificate
 metadata:
   annotations:

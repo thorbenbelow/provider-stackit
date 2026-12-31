@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type KubeconfigInitParameters struct {
@@ -27,11 +27,11 @@ type KubeconfigInitParameters struct {
 
 	// Reference to a Instance in edgecloud to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRef *v1.Reference `json:"instanceIdRef,omitempty" tf:"-"`
+	InstanceIDRef *v2.Reference `json:"instanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in edgecloud to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.Selector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.Selector `json:"instanceIdSelector,omitempty" tf:"-"`
 
 	// (String) Name of the Edge Cloud instance.
 	// Name of the Edge Cloud instance.
@@ -41,11 +41,11 @@ type KubeconfigInitParameters struct {
 
 	// Reference to a Instance in edgecloud to populate instanceName.
 	// +kubebuilder:validation:Optional
-	InstanceNameRef *v1.Reference `json:"instanceNameRef,omitempty" tf:"-"`
+	InstanceNameRef *v2.Reference `json:"instanceNameRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in edgecloud to populate instanceName.
 	// +kubebuilder:validation:Optional
-	InstanceNameSelector *v1.Selector `json:"instanceNameSelector,omitempty" tf:"-"`
+	InstanceNameSelector *v2.Selector `json:"instanceNameSelector,omitempty" tf:"-"`
 
 	// (String) STACKIT project ID to which the Edge Cloud instance is associated.
 	// STACKIT project ID to which the Edge Cloud instance is associated.
@@ -55,11 +55,11 @@ type KubeconfigInitParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (Number) Number of seconds before expiration to trigger recreation of the kubeconfig at.
 	// Number of seconds before expiration to trigger recreation of the kubeconfig at.
@@ -128,11 +128,11 @@ type KubeconfigParameters struct {
 
 	// Reference to a Instance in edgecloud to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRef *v1.Reference `json:"instanceIdRef,omitempty" tf:"-"`
+	InstanceIDRef *v2.Reference `json:"instanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in edgecloud to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.Selector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.Selector `json:"instanceIdSelector,omitempty" tf:"-"`
 
 	// (String) Name of the Edge Cloud instance.
 	// Name of the Edge Cloud instance.
@@ -143,11 +143,11 @@ type KubeconfigParameters struct {
 
 	// Reference to a Instance in edgecloud to populate instanceName.
 	// +kubebuilder:validation:Optional
-	InstanceNameRef *v1.Reference `json:"instanceNameRef,omitempty" tf:"-"`
+	InstanceNameRef *v2.Reference `json:"instanceNameRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in edgecloud to populate instanceName.
 	// +kubebuilder:validation:Optional
-	InstanceNameSelector *v1.Selector `json:"instanceNameSelector,omitempty" tf:"-"`
+	InstanceNameSelector *v2.Selector `json:"instanceNameSelector,omitempty" tf:"-"`
 
 	// (String) STACKIT project ID to which the Edge Cloud instance is associated.
 	// STACKIT project ID to which the Edge Cloud instance is associated.
@@ -158,11 +158,11 @@ type KubeconfigParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (Number) Number of seconds before expiration to trigger recreation of the kubeconfig at.
 	// Number of seconds before expiration to trigger recreation of the kubeconfig at.
@@ -177,8 +177,8 @@ type KubeconfigParameters struct {
 
 // KubeconfigSpec defines the desired state of Kubeconfig
 type KubeconfigSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     KubeconfigParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   KubeconfigParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -194,8 +194,8 @@ type KubeconfigSpec struct {
 
 // KubeconfigStatus defines the observed state of Kubeconfig.
 type KubeconfigStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        KubeconfigObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               KubeconfigObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

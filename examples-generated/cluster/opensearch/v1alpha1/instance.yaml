@@ -1,4 +1,4 @@
-apiVersion: opensearch.stackit.kubee.dev/v1alpha1
+apiVersion: opensearch.stackit.crossplane.io/v1alpha1
 kind: Instance
 metadata:
   annotations:

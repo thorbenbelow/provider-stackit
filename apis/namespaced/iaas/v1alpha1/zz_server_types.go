@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AgentInitParameters struct {
@@ -128,11 +127,11 @@ type ServerInitParameters struct {
 
 	// Reference to a AffinityGroup in iaas to populate affinityGroup.
 	// +kubebuilder:validation:Optional
-	AffinityGroupRef *v1.NamespacedReference `json:"affinityGroupRef,omitempty" tf:"-"`
+	AffinityGroupRef *v2.NamespacedReference `json:"affinityGroupRef,omitempty" tf:"-"`
 
 	// Selector for a AffinityGroup in iaas to populate affinityGroup.
 	// +kubebuilder:validation:Optional
-	AffinityGroupSelector *v1.NamespacedSelector `json:"affinityGroupSelector,omitempty" tf:"-"`
+	AffinityGroupSelector *v2.NamespacedSelector `json:"affinityGroupSelector,omitempty" tf:"-"`
 
 	// (Attributes) The STACKIT Server Agent configured for the server (see below for nested schema)
 	Agent *AgentInitParameters `json:"agent,omitempty" tf:"agent,omitempty"`
@@ -143,6 +142,10 @@ type ServerInitParameters struct {
 
 	// (Attributes) The boot volume for the server (see below for nested schema)
 	BootVolume *BootVolumeInitParameters `json:"bootVolume,omitempty" tf:"boot_volume,omitempty"`
+
+	// (Boolean) Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
+	// Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
+	ConfigDrive *bool `json:"configDrive,omitempty" tf:"config_drive,omitempty"`
 
 	// (String) The desired status of the server resource. Possible values are: active, inactive, deallocated.
 	// The desired status of the server resource. Possible values are: `active`, `inactive`, `deallocated`.
@@ -156,11 +159,11 @@ type ServerInitParameters struct {
 
 	// Reference to a Image in iaas to populate imageId.
 	// +kubebuilder:validation:Optional
-	ImageIDRef *v1.NamespacedReference `json:"imageIdRef,omitempty" tf:"-"`
+	ImageIDRef *v2.NamespacedReference `json:"imageIdRef,omitempty" tf:"-"`
 
 	// Selector for a Image in iaas to populate imageId.
 	// +kubebuilder:validation:Optional
-	ImageIDSelector *v1.NamespacedSelector `json:"imageIdSelector,omitempty" tf:"-"`
+	ImageIDSelector *v2.NamespacedSelector `json:"imageIdSelector,omitempty" tf:"-"`
 
 	// (String) The name of the keypair used during server creation.
 	// The name of the keypair used during server creation.
@@ -170,11 +173,11 @@ type ServerInitParameters struct {
 
 	// Reference to a KeyPair in iaas to populate keypairName.
 	// +kubebuilder:validation:Optional
-	KeypairNameRef *v1.NamespacedReference `json:"keypairNameRef,omitempty" tf:"-"`
+	KeypairNameRef *v2.NamespacedReference `json:"keypairNameRef,omitempty" tf:"-"`
 
 	// Selector for a KeyPair in iaas to populate keypairName.
 	// +kubebuilder:validation:Optional
-	KeypairNameSelector *v1.NamespacedSelector `json:"keypairNameSelector,omitempty" tf:"-"`
+	KeypairNameSelector *v2.NamespacedSelector `json:"keypairNameSelector,omitempty" tf:"-"`
 
 	// value string pairs which can be attached to a resource container
 	// Labels are key-value string pairs which can be attached to a resource container
@@ -201,11 +204,11 @@ type ServerInitParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) The resource region. If not defined, the provider region is used.
 	// The resource region. If not defined, the provider region is used.
@@ -231,6 +234,10 @@ type ServerObservation struct {
 
 	// (Attributes) The boot volume for the server (see below for nested schema)
 	BootVolume *BootVolumeObservation `json:"bootVolume,omitempty" tf:"boot_volume,omitempty"`
+
+	// (Boolean) Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
+	// Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
+	ConfigDrive *bool `json:"configDrive,omitempty" tf:"config_drive,omitempty"`
 
 	// time when the server was created
 	// Date-time when the server was created
@@ -304,11 +311,11 @@ type ServerParameters struct {
 
 	// Reference to a AffinityGroup in iaas to populate affinityGroup.
 	// +kubebuilder:validation:Optional
-	AffinityGroupRef *v1.NamespacedReference `json:"affinityGroupRef,omitempty" tf:"-"`
+	AffinityGroupRef *v2.NamespacedReference `json:"affinityGroupRef,omitempty" tf:"-"`
 
 	// Selector for a AffinityGroup in iaas to populate affinityGroup.
 	// +kubebuilder:validation:Optional
-	AffinityGroupSelector *v1.NamespacedSelector `json:"affinityGroupSelector,omitempty" tf:"-"`
+	AffinityGroupSelector *v2.NamespacedSelector `json:"affinityGroupSelector,omitempty" tf:"-"`
 
 	// (Attributes) The STACKIT Server Agent configured for the server (see below for nested schema)
 	// +kubebuilder:validation:Optional
@@ -322,6 +329,11 @@ type ServerParameters struct {
 	// (Attributes) The boot volume for the server (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	BootVolume *BootVolumeParameters `json:"bootVolume,omitempty" tf:"boot_volume,omitempty"`
+
+	// (Boolean) Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
+	// Whether to create the server with a config drive mounted for metadata and user data. Changing this value recreates the server.
+	// +kubebuilder:validation:Optional
+	ConfigDrive *bool `json:"configDrive,omitempty" tf:"config_drive,omitempty"`
 
 	// (String) The desired status of the server resource. Possible values are: active, inactive, deallocated.
 	// The desired status of the server resource. Possible values are: `active`, `inactive`, `deallocated`.
@@ -337,11 +349,11 @@ type ServerParameters struct {
 
 	// Reference to a Image in iaas to populate imageId.
 	// +kubebuilder:validation:Optional
-	ImageIDRef *v1.NamespacedReference `json:"imageIdRef,omitempty" tf:"-"`
+	ImageIDRef *v2.NamespacedReference `json:"imageIdRef,omitempty" tf:"-"`
 
 	// Selector for a Image in iaas to populate imageId.
 	// +kubebuilder:validation:Optional
-	ImageIDSelector *v1.NamespacedSelector `json:"imageIdSelector,omitempty" tf:"-"`
+	ImageIDSelector *v2.NamespacedSelector `json:"imageIdSelector,omitempty" tf:"-"`
 
 	// (String) The name of the keypair used during server creation.
 	// The name of the keypair used during server creation.
@@ -352,11 +364,11 @@ type ServerParameters struct {
 
 	// Reference to a KeyPair in iaas to populate keypairName.
 	// +kubebuilder:validation:Optional
-	KeypairNameRef *v1.NamespacedReference `json:"keypairNameRef,omitempty" tf:"-"`
+	KeypairNameRef *v2.NamespacedReference `json:"keypairNameRef,omitempty" tf:"-"`
 
 	// Selector for a KeyPair in iaas to populate keypairName.
 	// +kubebuilder:validation:Optional
-	KeypairNameSelector *v1.NamespacedSelector `json:"keypairNameSelector,omitempty" tf:"-"`
+	KeypairNameSelector *v2.NamespacedSelector `json:"keypairNameSelector,omitempty" tf:"-"`
 
 	// value string pairs which can be attached to a resource container
 	// Labels are key-value string pairs which can be attached to a resource container
@@ -388,11 +400,11 @@ type ServerParameters struct {
 
 	// Reference to a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.NamespacedReference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a Project in resourcemanager to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.NamespacedSelector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// (String) The resource region. If not defined, the provider region is used.
 	// The resource region. If not defined, the provider region is used.
@@ -424,15 +436,15 @@ type ServerSpec struct {
 
 // ServerStatus defines the observed state of Server.
 type ServerStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ServerObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ServerObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// Server is the Schema for the Servers API. Server resource schema. Must have a region specified in the provider configuration. Example Usage With key pair
+// Server is the Schema for the Servers API. Server resource schema. Must have a region specified in the provider configuration.
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

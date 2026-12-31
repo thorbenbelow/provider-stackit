@@ -46,7 +46,7 @@ stringData:
 Reference the Secret in a `ProviderConfig`:
 
 ```yaml
-apiVersion: stackit.kubee.dev/v1beta1
+apiVersion: stackit.crossplane.io/v1beta1
 kind: ProviderConfig
 metadata:
   name: default
@@ -60,14 +60,14 @@ spec:
 ```
 
 > [!NOTE]
-> Namespaced ProviderConfigs (`ClusterProviderConfig` or namespaced `ProviderConfig`) are also available under the `stackit.m.kubee.dev/v1beta1` API group. See [`./examples`](./examples) for examples.
+> Namespaced ProviderConfigs (`ClusterProviderConfig` or namespaced `ProviderConfig`) are also available under the `stackit.m.crossplane.io/v1beta1` API group. See [`./examples`](./examples) for examples.
 
 ### 4. Create Managed Resources
 
 Provision STACKIT resources such as projects, networks, object storage buckets, or databases using declarative YAML:
 
 ```yaml
-apiVersion: resourcemanager.stackit.kubee.dev/v1alpha1
+apiVersion: resourcemanager.stackit.crossplane.io/v1alpha1
 kind: Project
 metadata:
   name: example-project
@@ -80,12 +80,12 @@ spec:
 
 ## Supported Services
 
-`provider-stackit` covers 115 STACKIT resources across:
+`provider-stackit` covers 117 STACKIT resources across:
 * **Compute & Networking**: IaaS (servers, volumes, security groups, public IPs), ALB (Application Load Balancer), VPC, DNS, VPN
 * **Storage & Databases**: Object Storage, SFS (Shared File Storage), PostgresFlex, MongoDBFlex, MariaDB, Redis, Valkey, OpenSearch, SQLServerFlex
-* **Security & Governance**: KMS (Key Management Service), Secrets Manager, Authorization (IAM role assignments and custom roles), Resource Manager (Projects & Folders)
+* **Security & Governance**: KMS (Key Management Service), Secrets Manager, Authorization (IAM role assignments and custom roles), Resource Manager (Projects & Folders), Service Enablement
 * **Observability & Logging**: Observability / Argus, Logs, Telemetry Router
-* **Kubernetes & Cloud Native**: SKE (STACKIT Kubernetes Engine), Edge Cloud, Serverless Cloud Functions (SCF), Model Experiments & Model Serving
+* **Kubernetes & Cloud Native**: SKE (STACKIT Kubernetes Engine), Container Registry, Edge Cloud, Serverless Cloud Functions (SCF), Model Experiments & Model Serving
 
 ## Contributing & Local Development
 

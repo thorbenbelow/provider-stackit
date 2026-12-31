@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type RoutingTableRouteDestinationInitParameters struct {
@@ -67,11 +66,11 @@ type RoutingTableRouteInitParameters struct {
 
 	// Reference to a NetworkArea in iaas to populate networkAreaId.
 	// +kubebuilder:validation:Optional
-	NetworkAreaIDRef *v1.NamespacedReference `json:"networkAreaIdRef,omitempty" tf:"-"`
+	NetworkAreaIDRef *v2.NamespacedReference `json:"networkAreaIdRef,omitempty" tf:"-"`
 
 	// Selector for a NetworkArea in iaas to populate networkAreaId.
 	// +kubebuilder:validation:Optional
-	NetworkAreaIDSelector *v1.NamespacedSelector `json:"networkAreaIdSelector,omitempty" tf:"-"`
+	NetworkAreaIDSelector *v2.NamespacedSelector `json:"networkAreaIdSelector,omitempty" tf:"-"`
 
 	// (Attributes) Next hop destination. (see below for nested schema)
 	NextHop *RoutingTableRouteNextHopInitParameters `json:"nextHop,omitempty" tf:"next_hop,omitempty"`
@@ -92,11 +91,11 @@ type RoutingTableRouteInitParameters struct {
 
 	// Reference to a RoutingTable in iaas to populate routingTableId.
 	// +kubebuilder:validation:Optional
-	RoutingTableIDRef *v1.NamespacedReference `json:"routingTableIdRef,omitempty" tf:"-"`
+	RoutingTableIDRef *v2.NamespacedReference `json:"routingTableIdRef,omitempty" tf:"-"`
 
 	// Selector for a RoutingTable in iaas to populate routingTableId.
 	// +kubebuilder:validation:Optional
-	RoutingTableIDSelector *v1.NamespacedSelector `json:"routingTableIdSelector,omitempty" tf:"-"`
+	RoutingTableIDSelector *v2.NamespacedSelector `json:"routingTableIdSelector,omitempty" tf:"-"`
 }
 
 type RoutingTableRouteNextHopInitParameters struct {
@@ -200,11 +199,11 @@ type RoutingTableRouteParameters struct {
 
 	// Reference to a NetworkArea in iaas to populate networkAreaId.
 	// +kubebuilder:validation:Optional
-	NetworkAreaIDRef *v1.NamespacedReference `json:"networkAreaIdRef,omitempty" tf:"-"`
+	NetworkAreaIDRef *v2.NamespacedReference `json:"networkAreaIdRef,omitempty" tf:"-"`
 
 	// Selector for a NetworkArea in iaas to populate networkAreaId.
 	// +kubebuilder:validation:Optional
-	NetworkAreaIDSelector *v1.NamespacedSelector `json:"networkAreaIdSelector,omitempty" tf:"-"`
+	NetworkAreaIDSelector *v2.NamespacedSelector `json:"networkAreaIdSelector,omitempty" tf:"-"`
 
 	// (Attributes) Next hop destination. (see below for nested schema)
 	// +kubebuilder:validation:Optional
@@ -229,11 +228,11 @@ type RoutingTableRouteParameters struct {
 
 	// Reference to a RoutingTable in iaas to populate routingTableId.
 	// +kubebuilder:validation:Optional
-	RoutingTableIDRef *v1.NamespacedReference `json:"routingTableIdRef,omitempty" tf:"-"`
+	RoutingTableIDRef *v2.NamespacedReference `json:"routingTableIdRef,omitempty" tf:"-"`
 
 	// Selector for a RoutingTable in iaas to populate routingTableId.
 	// +kubebuilder:validation:Optional
-	RoutingTableIDSelector *v1.NamespacedSelector `json:"routingTableIdSelector,omitempty" tf:"-"`
+	RoutingTableIDSelector *v2.NamespacedSelector `json:"routingTableIdSelector,omitempty" tf:"-"`
 }
 
 // RoutingTableRouteSpec defines the desired state of RoutingTableRoute
@@ -255,8 +254,8 @@ type RoutingTableRouteSpec struct {
 
 // RoutingTableRouteStatus defines the observed state of RoutingTableRoute.
 type RoutingTableRouteStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        RoutingTableRouteObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               RoutingTableRouteObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
